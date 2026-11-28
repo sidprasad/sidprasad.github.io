@@ -49,7 +49,7 @@ If where things go is part of *what* a diagram says, it should be a first-class 
 
 <aside id="try-spytial-gdl" class="spytial-post-actions" aria-label="Using Spytial-GDL">
   <a class="spytial-post-action" href="https://www.siddharthaprasad.com/spytial-gdl/docs/#/embedding" target="_blank" rel="noopener">
-    <strong>Embed live Spytial-GDL diagrams on your website</strong>&nbsp;<span class="spytial-post-arrow" aria-hidden="true">↗︎</span>
+    <strong>Use Spytial-GDL diagrams on your website</strong>&nbsp;<span class="spytial-post-arrow" aria-hidden="true">↗︎</span>
   </a>
   <a class="spytial-post-action" href="https://www.siddharthaprasad.com/spytial-gdl/docs/agent-skill/" target="_blank" rel="noopener">
     <strong>Teach your AI agent to use Spytial-GDL</strong>&nbsp;<span class="spytial-post-arrow" aria-hidden="true">↗︎</span>
