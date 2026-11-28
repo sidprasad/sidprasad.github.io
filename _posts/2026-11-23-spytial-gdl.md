@@ -49,10 +49,10 @@ If where things go is part of *what* a diagram says, it should be a first-class 
 
 <aside id="try-spytial-gdl" class="spytial-post-actions" aria-label="Using Spytial-GDL">
   <a class="spytial-post-action" href="https://www.siddharthaprasad.com/spytial-gdl/docs/#/embedding" target="_blank" rel="noopener">
-    <strong>Embed live Spytial-GDL diagrams on your website&nbsp;↗</strong>
+    <strong>Embed live Spytial-GDL diagrams on your website</strong>&nbsp;<span class="spytial-post-arrow" aria-hidden="true">↗︎</span>
   </a>
-  <a class="spytial-post-action" href="https://www.siddharthaprasad.com/spytial-gdl/SKILL.md" target="_blank" rel="noopener">
-    <strong>Teach your AI agent to use Spytial-GDL&nbsp;↗</strong>
+  <a class="spytial-post-action" href="https://www.siddharthaprasad.com/spytial-gdl/docs/agent-skill/" target="_blank" rel="noopener">
+    <strong>Teach your AI agent to use Spytial-GDL</strong>&nbsp;<span class="spytial-post-arrow" aria-hidden="true">↗︎</span>
   </a>
 </aside>
 
@@ -80,10 +80,10 @@ This graph is live! Try dragging `2` to the left of `div`. You can’t! If you d
 You don’t have to rewrite requirements as you grow your graph. Add more constructs to the graph by uncommenting the last two lines and clicking **Update diagram**. The `orientation` requirements on `lhs` and `rhs` apply to the new graph elements as well!
 
 
-**Principled failure.** Spatial requirements can tell you something about your graph even when they can’t be met. Spytial-GDL does the principled thing and reports the conflict loudly. A layout failure is precisely when you need a diagram most. You want to look at your graph and see why it doesn’t have the shape you expected.
-That’s why Spytial-GDL also draws a counterfactual showing what the same graph would look like with the conflicting requirements relaxed.
 
-In the example below, adding an `rhs` edge from `div` back to `mul` makes each operator an operand of the other. That creates a cycle in what’s supposed to be an expression tree. A standard graph description language would draw the graph anyway, leaving the reader to spot the cycle. In a larger diagram, that’s easy to miss. In the counterfactual, you can see the cycle, with the offending node highlighted, and trace the conflict back to the rule that caused it.
+**Principled failure.** Suppose we add an `rhs` edge from `div` back to `mul`. We’ve made a cycle in what’s supposed to be an expression tree. In a traditional GDL, `lhs` and `rhs` are just edge labels. The graph renderer draws both edges without flagging the cycle. In a larger diagram, you might never notice it.
+
+When layout is part of the graph *description*, as in Spytial-GDL, the system can detect when the graph’s structure conflicts with author requirements. Here, we’ve required every operand to sit below its operator. With the new edge, `div` would have to sit below `mul` and `mul` below `div`. Spytial-GDL could tell you that in an error message.  If there’s something unexpected about the shape of your graph, however, you want to *look* at it to understand why. So Spytial-GDL also draws a *counterfactual* showing what the same graph would look like with the conflicting requirements relaxed. In the diagram below, you can see the cycle, with the offending node highlighted.
 
 ```spytial-gdl
 mul -->|lhs| div
@@ -100,7 +100,7 @@ div -->|rhs| mul
 
 <div class="spytial-post-footer-action">
   <a class="spytial-post-action" href="https://www.siddharthaprasad.com/spytial-gdl/" target="_blank" rel="noopener">
-    <strong>Visit the Spytial-GDL website to learn more and try it out!&nbsp;↗</strong>
+    <strong>Visit the Spytial-GDL website to learn more and try it out!</strong>&nbsp;<span class="spytial-post-arrow" aria-hidden="true">↗︎</span>
   </a>
 </div>
 
@@ -129,6 +129,11 @@ a.spytial-post-action {
   color: #242424;
   text-decoration: none;
   overflow-wrap: anywhere;
+}
+
+.spytial-post-arrow {
+  font-size: 0.7em;
+  vertical-align: 0.15em;
 }
 
 .spytial-post-action:hover {
