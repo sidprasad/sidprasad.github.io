@@ -80,8 +80,9 @@ This graph is live! Try dragging `2` to the left of `div`. You can’t! If you d
 You don’t have to rewrite requirements as you grow your graph. Add more constructs to the graph by uncommenting the last two lines and clicking **Update diagram**. The `orientation` requirements on `lhs` and `rhs` apply to the new graph elements as well!
 
 
+-------
 
-**Principled failure.** Suppose we add an `rhs` edge from `div` back to `mul`. We’ve made a cycle in what’s supposed to be an expression tree. In a traditional GDL, `lhs` and `rhs` are just edge labels. The graph renderer draws both edges without flagging the cycle. In a larger diagram, you might never notice it.
+Suppose we add an `rhs` edge from `div` back to `mul`. We’ve made a cycle in what’s supposed to be an expression tree. In a traditional GDL, `lhs` and `rhs` are just edge labels. The graph renderer draws both edges without flagging the cycle. In a larger diagram, you might never notice it.
 
 When layout is part of the graph *description*, as in Spytial-GDL, the system can detect when the graph’s structure conflicts with author requirements. Here, we’ve required every operand to sit below its operator. With the new edge, `div` would have to sit below `mul` and `mul` below `div`. Spytial-GDL could tell you that in an error message.  If there’s something unexpected about the shape of your graph, however, you want to *look* at it to understand why. So Spytial-GDL also draws a *counterfactual* showing what the same graph would look like with the conflicting requirements relaxed. In the diagram below, you can see the cycle, with the offending node highlighted.
 
