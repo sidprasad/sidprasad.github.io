@@ -43,16 +43,16 @@ flowchart TD
 </details>
 
 
-This cuts against the central abstraction of a graph description language. My source now contains the structure of the *actual* expression tree, plus extra graph constructs whose only job is to steer the layout. And such hacks are brittle at best. If we add another operator to the tree, we may have to figure out a new set of invisible links. We're stuck gaming the layout engine’s heuristics just to keep left operands on the left.
+This undermines the central abstraction of a graph description language. The Mermaid source now contains the structure of the *actual* expression tree, plus extra graph constructs whose only job is to steer the layout. And such hacks are brittle at best. If we add another operator to the tree, we may have to figure out a new set of invisible links. We're stuck gaming the layout engine’s heuristics just to keep left operands on the left.
 
 If where things go is part of *what* a diagram says, it should be a first-class construct in a graph description language, with well-defined semantics and guarantees. That’s why we built Spytial-GDL, a language that combines traditional graph description syntax with the lightweight, cognitively informed spatial requirements of the [Spytial language](https://blog.brownplt.org/2026/05/22/spytial.html). 
 
 <aside id="try-spytial-gdl" class="spytial-post-actions" aria-label="Using Spytial-GDL">
-  <a class="spytial-post-action" href="https://www.siddharthaprasad.com/spytial-gdl/docs/#/embedding">
-    Spytial-GDL is web-native. Here’s how you can use it on your website.
+  <a class="spytial-post-action" href="https://www.siddharthaprasad.com/spytial-gdl/docs/#/embedding" target="_blank" rel="noopener">
+    <strong>Embed live Spytial-GDL diagrams on your website&nbsp;↗</strong>
   </a>
-  <a class="spytial-post-action" href="https://www.siddharthaprasad.com/spytial-gdl/SKILL.md">
-    Teach your AI agent to use Spytial-GDL by pointing it at this skill.
+  <a class="spytial-post-action" href="https://www.siddharthaprasad.com/spytial-gdl/SKILL.md" target="_blank" rel="noopener">
+    <strong>Teach your AI agent to use Spytial-GDL&nbsp;↗</strong>
   </a>
 </aside>
 
@@ -75,7 +75,7 @@ div -->|lhs| 6
 
 Spytial-GDL is built to be completely declarative and order-independent. You can write down graph relationships *and* spatial requirements as you think of them.
 
-This graph is live! Try dragging `2` to the left of `div`. You can’t! Spytial-GDL enforces the requirements even while you interact with the diagram. We find this particularly useful for exploration. In a more crowded diagram, readers can move things apart to follow an edge while the spatial relationships you specified still hold.
+This graph is live! Try dragging `2` to the left of `div`. You can’t! If you drag `2` upwards or downwards, `6` moves to stay aligned with it. Spytial-GDL enforces the requirements even while you interact with the diagram. We find this particularly useful for exploration. In a more crowded diagram, readers can move things apart to follow an edge while the spatial relationships you specified still hold.
 
 You don’t have to rewrite requirements as you grow your graph. Add more constructs to the graph by uncommenting the last two lines and clicking **Update diagram**. The `orientation` requirements on `lhs` and `rhs` apply to the new graph elements as well!
 
@@ -99,8 +99,8 @@ div -->|rhs| mul
 <hr>
 
 <div class="spytial-post-footer-action">
-  <a class="spytial-post-action" href="https://www.siddharthaprasad.com/spytial-gdl/">
-    Visit the Spytial-GDL website to learn more and try it out!
+  <a class="spytial-post-action" href="https://www.siddharthaprasad.com/spytial-gdl/" target="_blank" rel="noopener">
+    <strong>Visit the Spytial-GDL website to learn more and try it out!&nbsp;↗</strong>
   </a>
 </div>
 
