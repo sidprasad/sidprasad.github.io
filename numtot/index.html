@@ -7,8 +7,8 @@
   <meta name="description" content="Charlie Cahd is a jazz record played by the Boston T. Its moving cover follows the trains that cue the band.">
   <title>Charlie Cahd</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23f5e8c9'/%3E%3Cpath d='M39 14a19 19 0 1 0 0 31' fill='none' stroke='%2318322b' stroke-width='9'/%3E%3Cpath d='M55 25a14 14 0 1 0 0 24' fill='none' stroke='%23ad402e' stroke-width='7'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="./style.css?v=4">
-  <script type="module" src="./player.js?v=4"></script>
+  <link rel="stylesheet" href="./style.css?v=5">
+  <script type="module" src="./player.js?v=5"></script>
 </head>
 <body>
   <main class="record-player" aria-label="Charlie Cahd">
@@ -111,10 +111,11 @@
     </div>
     <div id="tape-control" class="tape-control" hidden>
       <label>Replay speed <select id="tape-speed"><option value="1">1×</option><option value="2">2×</option><option value="3.5">3.5×</option></select></label>
+      <a href="./charlie-cahd.m4a" aria-label="Open the original recording in your audio player">Original audio</a>
       <span id="tape-counter"></span>
     </div>
-    <p id="play-status" class="notice" role="status" hidden></p>
-    <noscript>This record uses JavaScript to play music and draw the moving map.</noscript>
+    <p id="play-status" class="notice" role="status" hidden><span id="play-message"></span> <a id="audio-fallback" href="./charlie-cahd.m4a" hidden>Listen to the recording</a></p>
+    <noscript><a href="./charlie-cahd.m4a">Listen to the recording</a></noscript>
   </main>
 </body>
 </html>

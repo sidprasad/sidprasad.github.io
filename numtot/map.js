@@ -1,5 +1,5 @@
-import { LINES } from './music.js?v=4';
-import { longitudeScale, pointAlong, RailPaths } from './rail-motion.js?v=4';
+import { LINES } from './music.js?v=5';
+import { longitudeScale, pointAlong, RailPaths } from './rail-motion.js?v=5';
 
 const coverCenter = [-71.092, 42.371];
 const clamp = (value, low, high) => Math.max(low, Math.min(high, value));

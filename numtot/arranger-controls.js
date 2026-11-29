@@ -1,5 +1,5 @@
-import { FORMS, GROOVES, HORN_ROUTES, KEYS, PATCHES, nextSet, parseChart, voiceChart } from './arrangement.js?v=4';
-import { LINES } from './music.js?v=4';
+import { FORMS, GROOVES, HORN_ROUTES, KEYS, PATCHES, nextSet, parseChart, voiceChart } from './arrangement.js?v=5';
+import { LINES } from './music.js?v=5';
 
 const $ = id => document.getElementById(id);
 

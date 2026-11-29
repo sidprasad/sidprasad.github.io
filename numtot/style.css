@@ -148,7 +148,7 @@ select { appearance: none; min-width: 0; max-width: 100%; border: 1px solid #929
   .record-player { width: min(calc(100% - 1.4rem), 32rem) }
   .transport { gap: .42rem .66rem; justify-content: space-between }
   .volume { margin-right: 0 }
-  .play { min-width: 4.65rem; min-height: 2.5rem; padding-inline: .63rem }
+  .play { min-width: 4.65rem; min-height: 2.75rem; padding-inline: .63rem }
   .volume input { width: 2.75rem }
   .back { padding: 1.1rem }
   .index { gap: .72rem; margin-block: .85rem }

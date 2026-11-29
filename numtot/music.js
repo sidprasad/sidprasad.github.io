@@ -1,5 +1,6 @@
-import { createArrangement, GROOVES, HORN_ROUTES, KEYS, nextSet, voiceChart } from './arrangement.js?v=4';
-import { Drummer } from './drummer.js?v=4';
+import { createArrangement, GROOVES, HORN_ROUTES, KEYS, nextSet, voiceChart } from './arrangement.js?v=5';
+import { Drummer } from './drummer.js?v=5';
+import { PlaybackSession, startAudioClock } from './audio-output.js?v=5';
 
 export const LINES = {
   Red:    { ink: '#b33d31', pan: -0.24 },
@@ -64,6 +65,7 @@ const hornTones = {
 export class Band {
   constructor() {
     this.volume = .65;
+    this.output = new PlaybackSession();
     this.tempo = 108;
     this.comp = false;
     this.rotate = false;
@@ -92,17 +94,30 @@ export class Band {
   }
 
   async start() {
-    if (!this.context) {
-      const Audio = window.AudioContext || window.webkitAudioContext;
-      if (!Audio) throw new Error('This browser needs Web Audio.');
+    clearTimeout(this.auditionEnd);
+    if (this.running && this.context?.state === 'running') return;
+    const Audio = window.AudioContext || window.webkitAudioContext;
+    if (!Audio) throw new Error('This browser needs Web Audio.');
+    const attempt = this.startAttempt = Symbol();
+    // Both media.play() and resume() need to be called before the tap handler yields.
+    const route = this.output.request();
+    if (!this.context || this.context.state === 'closed') {
       this.connectAudio(new Audio());
     }
-    await Promise.all([this.context.resume(), this.drummer.load()]);
+    const ctx = this.context;
+    const clock = startAudioClock(ctx).catch(error => {
+      if (attempt === this.startAttempt && !this.running) ctx.close().catch(() => {});
+      throw error;
+    });
+    await Promise.all([route, clock, this.drummer.load()]);
     if (this.context.state !== 'running') throw new Error('Audio is waiting for a user gesture.');
   }
 
   connectAudio(ctx) {
     this.context = ctx;
+    ctx.addEventListener('statechange', () => {
+      if (ctx === this.context && this.running && ctx.state !== 'running') this.onInterruption?.();
+    });
     this.master = ctx.createGain();
     this.master.gain.value = this.volume ** 1.6;
     const limiter = ctx.createDynamicsCompressor();
@@ -144,7 +159,7 @@ export class Band {
   }
 
   begin() {
-    this.stop();
+    this.stop({ releaseAudio: false });
     this.running = true;
     this.bar = 0;
     this.slot = 0;
@@ -153,8 +168,9 @@ export class Band {
     this.timer = setInterval(() => this.schedule(), 35);
   }
 
-  stop() {
+  stop({ releaseAudio = true } = {}) {
     this.running = false;
+    clearTimeout(this.auditionEnd);
     clearInterval(this.timer);
     for (const timer of this.visualTimers) clearTimeout(timer);
     this.visualTimers.clear();
@@ -162,6 +178,7 @@ export class Band {
     this.fills.clear();
     this.resetBuses();
     if (this.pending) this.apply(this.pending);
+    if (releaseAudio) this.output.release();
     this.onSettings?.();
   }
 
@@ -321,9 +338,13 @@ export class Band {
           time += beat * (slot % 2 === 0 ? groove.offbeat : 1 - groove.offbeat);
         }
       }
+      this.releaseAfterAudition(time - this.context.currentTime + 2.45);
       return;
     }
-    if (!this.enabled.has(family(part))) return;
+    if (!this.enabled.has(family(part))) {
+      this.releaseAfterAudition(0);
+      return;
+    }
     const chord = voiceChart(arrangement.chart, arrangement.key)[0];
     const beat = secondsPerBeat(this.tempo), split = GROOVES[arrangement.style].offbeat;
     const parts = part === 'Green' ? HORN_ROUTES : [part];
@@ -335,5 +356,12 @@ export class Band {
         this.fillNote(voice, chord, seed, i, this.context.currentTime + .02 + offset, beat, arrangement.patches);
       });
     }
+    this.releaseAfterAudition(3 * beat + Math.max(1.5, 1.65 * beat) + .05);
+  }
+
+  releaseAfterAudition(seconds) {
+    if (this.running) return;
+    clearTimeout(this.auditionEnd);
+    this.auditionEnd = setTimeout(() => this.output.release(), seconds * 1000);
   }
 }

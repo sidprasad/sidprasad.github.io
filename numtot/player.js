@@ -1,8 +1,8 @@
-import { followMBTA, FRESH_MS } from './feed.js?v=4';
-import { LINES, Band, family, noteName, routeName } from './music.js?v=4';
-import { PATCHES } from './arrangement.js?v=4';
-import { mountControls } from './arranger-controls.js?v=4';
-import { RailMap } from './map.js?v=4';
+import { followMBTA, FRESH_MS } from './feed.js?v=5';
+import { LINES, Band, family, noteName, routeName } from './music.js?v=5';
+import { PATCHES } from './arrangement.js?v=5';
+import { mountControls } from './arranger-controls.js?v=5';
+import { RailMap } from './map.js?v=5';
 
 const $ = selector => document.querySelector(selector);
 const band = new Band();
@@ -18,6 +18,7 @@ const shortTime = new Intl.DateTimeFormat('en-US', {
 const duration = sec => Math.floor(sec / 60) + ':' + String(Math.floor(sec % 60)).padStart(2, '0');
 const pendingCues = new Set();
 let source = 'live', playing = false, starting = false, transportToken = 0;
+let auditionToken = 0;
 let state = 'connecting', vehicles = [], stopFeed, needsPickup = false;
 let map, recording, mapError = false, recordError = false, audioMessage = '';
 let tapeSpeed = 1, replayPosition = 0, replayIndex = 0, replayOrigin = 0, replayTimer;
@@ -28,7 +29,7 @@ async function getData(file) {
   return response.json();
 }
 
-const networkReady = getData('./network.json').then(network => {
+getData('./network.json').then(network => {
   const picker = $('#map-station');
   map = new RailMap($('#map'), network, id => { picker.value = id; });
   for (const station of [...network.stations].sort((a, b) => a.name.localeCompare(b.name))) {
@@ -80,7 +81,8 @@ function renderStatus() {
   setText($('#log-zone'), replay ? 'Recorded Boston time' : 'Boston time');
   const message = audioMessage || (mapError && 'The rail map could not load.')
     || (replay ? recordError && 'The recording could not load.' : feedIssue) || '';
-  setText($('#play-status'), message);
+  setText($('#play-message'), message);
+  $('#audio-fallback').hidden = !audioMessage;
   $('#play-status').hidden = !message;
   setText($('#play-label'), playing ? 'Pause' : starting ? 'Loading…' : 'Play');
   $('#play').classList.toggle('is-playing', playing);
@@ -93,13 +95,18 @@ function renderStatus() {
 }
 
 async function audition(part) {
+  if (starting) return;
+  const token = ++auditionToken;
   audioMessage = '';
   try {
     await band.start();
+    if (token !== auditionToken) return;
     band.audition(part);
     if (part !== 'Drums') highlight(family(part));
   } catch {
-    audioMessage = 'Audio could not start. Try pressing Play again.';
+    if (token !== auditionToken) return;
+    if (!playing) band.stop();
+    audioMessage = 'Audio could not start on this device.';
   }
   renderStatus();
 }
@@ -241,15 +248,17 @@ function runReplay() {
 }
 
 async function startPlayback() {
+  auditionToken++;
   const token = ++transportToken;
   starting = true;
   audioMessage = '';
   renderStatus();
   try {
     await band.start();
-    if (source === 'replay') await Promise.all([networkReady, recordingReady]);
+    if (source === 'replay') await recordingReady;
     if (token !== transportToken) return;
     if (source === 'replay' && !recording) throw new Error('Recording unavailable');
+    if (band.context.state !== 'running') throw new Error('Playback interrupted');
     playing = true;
     band.begin();
     if (source === 'live') {
@@ -266,7 +275,7 @@ async function startPlayback() {
       playing = false;
       band.stop();
       audioMessage = recordError && source === 'replay'
-        ? 'The recorded set could not load.' : 'Audio could not start. Try pressing play again.';
+        ? 'The recorded set could not load.' : 'Audio could not start on this device.';
     }
   } finally {
     if (token === transportToken) { starting = false; renderStatus(); }
@@ -274,6 +283,7 @@ async function startPlayback() {
 }
 
 function pause() {
+  auditionToken++;
   transportToken++;
   if (source === 'replay') replayPosition = position();
   playing = false;
@@ -284,6 +294,12 @@ function pause() {
   map?.draw();
   renderStatus();
 }
+
+band.onInterruption = () => {
+  if (!playing) return;
+  audioMessage = 'Playback was interrupted. Tap Play to resume.';
+  pause();
+};
 
 function switchSource(next) {
   if (source === next) return;
