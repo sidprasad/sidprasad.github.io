@@ -1,0 +1,1311 @@
+{
+  "recordedAt": "2026-11-28T23:37:28.000Z",
+  "duration": 259,
+  "events": [
+    {
+      "at": 0,
+      "route": "Green-C",
+      "station": "place-pktrm"
+    },
+    {
+      "at": 5,
+      "route": "Red",
+      "station": "place-wlsta"
+    },
+    {
+      "at": 8,
+      "route": "Red",
+      "station": "place-dwnxg"
+    },
+    {
+      "at": 13,
+      "route": "Mattapan",
+      "station": "place-capst"
+    },
+    {
+      "at": 15,
+      "route": "Orange",
+      "station": "place-sbmnl"
+    },
+    {
+      "at": 15,
+      "route": "Green-B",
+      "station": "place-gover"
+    },
+    {
+      "at": 21,
+      "route": "Red",
+      "station": "place-knncl"
+    },
+    {
+      "at": 21,
+      "route": "Orange",
+      "station": "place-dwnxg"
+    },
+    {
+      "at": 23,
+      "route": "Green-E",
+      "station": "place-prmnl"
+    },
+    {
+      "at": 30,
+      "route": "Green-B",
+      "station": "place-coecl"
+    },
+    {
+      "at": 30,
+      "route": "Green-D",
+      "station": "place-bvmnl"
+    },
+    {
+      "at": 34,
+      "route": "Orange",
+      "station": "place-rugg"
+    },
+    {
+      "at": 34,
+      "route": "Green-B",
+      "station": "place-bucen"
+    },
+    {
+      "at": 35,
+      "route": "Green-C",
+      "station": "place-kntst"
+    },
+    {
+      "at": 39,
+      "route": "Orange",
+      "station": "place-ccmnl"
+    },
+    {
+      "at": 39,
+      "route": "Orange",
+      "station": "place-jaksn"
+    },
+    {
+      "at": 40,
+      "route": "Orange",
+      "station": "place-astao"
+    },
+    {
+      "at": 40,
+      "route": "Green-B",
+      "station": "place-wrnst"
+    },
+    {
+      "at": 43,
+      "route": "Green-C",
+      "station": "place-pktrm"
+    },
+    {
+      "at": 44,
+      "route": "Green-D",
+      "station": "place-fenwy"
+    },
+    {
+      "at": 45,
+      "route": "Green-B",
+      "station": "place-brico"
+    },
+    {
+      "at": 45,
+      "route": "Green-B",
+      "station": "place-sougr"
+    },
+    {
+      "at": 46,
+      "route": "Green-B",
+      "station": "place-buest"
+    },
+    {
+      "at": 46,
+      "route": "Green-C",
+      "station": "place-bcnwa"
+    },
+    {
+      "at": 48,
+      "route": "Green-E",
+      "station": "place-lngmd"
+    },
+    {
+      "at": 51,
+      "route": "Green-D",
+      "station": "place-kencl"
+    },
+    {
+      "at": 51,
+      "route": "Green-D",
+      "station": "place-lech"
+    },
+    {
+      "at": 54,
+      "route": "Orange",
+      "station": "place-chncl"
+    },
+    {
+      "at": 57,
+      "route": "Red",
+      "station": "place-andrw"
+    },
+    {
+      "at": 57,
+      "route": "Red",
+      "station": "place-alfcl"
+    },
+    {
+      "at": 57,
+      "route": "Green-C",
+      "station": "place-bndhl"
+    },
+    {
+      "at": 58,
+      "route": "Mattapan",
+      "station": "place-butlr"
+    },
+    {
+      "at": 58,
+      "route": "Green-D",
+      "station": "place-bcnfd"
+    },
+    {
+      "at": 60,
+      "route": "Orange",
+      "station": "place-mlmnl"
+    },
+    {
+      "at": 63,
+      "route": "Mattapan",
+      "station": "place-matt"
+    },
+    {
+      "at": 67,
+      "route": "Green-E",
+      "station": "place-mgngl"
+    },
+    {
+      "at": 68,
+      "route": "Red",
+      "station": "place-shmnl"
+    },
+    {
+      "at": 68,
+      "route": "Green-E",
+      "station": "place-pktrm"
+    },
+    {
+      "at": 69,
+      "route": "Green-B",
+      "station": "place-wrnst"
+    },
+    {
+      "at": 72,
+      "route": "Red",
+      "station": "place-sstat"
+    },
+    {
+      "at": 72,
+      "route": "Red",
+      "station": "place-jfk"
+    },
+    {
+      "at": 73,
+      "route": "Red",
+      "station": "place-chmnl"
+    },
+    {
+      "at": 74,
+      "route": "Green-C",
+      "station": "place-hwsst"
+    },
+    {
+      "at": 76,
+      "route": "Green-B",
+      "station": "place-gover"
+    },
+    {
+      "at": 80,
+      "route": "Green-D",
+      "station": "place-waban"
+    },
+    {
+      "at": 82,
+      "route": "Green-D",
+      "station": "place-boyls"
+    },
+    {
+      "at": 89,
+      "route": "Red",
+      "station": "place-sstat"
+    },
+    {
+      "at": 92,
+      "route": "Green-C",
+      "station": "place-hymnl"
+    },
+    {
+      "at": 99,
+      "route": "Green-D",
+      "station": "place-haecl"
+    },
+    {
+      "at": 99,
+      "route": "Green-E",
+      "station": "place-spmnl"
+    },
+    {
+      "at": 101,
+      "route": "Orange",
+      "station": "place-chncl"
+    },
+    {
+      "at": 101,
+      "route": "Green-C",
+      "station": "place-kntst"
+    },
+    {
+      "at": 102,
+      "route": "Green-E",
+      "station": "place-esomr"
+    },
+    {
+      "at": 103,
+      "route": "Red",
+      "station": "place-harsq"
+    },
+    {
+      "at": 103,
+      "route": "Green-E",
+      "station": "place-nuniv"
+    },
+    {
+      "at": 105,
+      "route": "Orange",
+      "station": "place-ccmnl"
+    },
+    {
+      "at": 105,
+      "route": "Green-E",
+      "station": "place-fenwd"
+    },
+    {
+      "at": 105,
+      "route": "Green-E",
+      "station": "place-haecl"
+    },
+    {
+      "at": 107,
+      "route": "Green-B",
+      "station": "place-bucen"
+    },
+    {
+      "at": 109,
+      "route": "Orange",
+      "station": "place-grnst"
+    },
+    {
+      "at": 113,
+      "route": "Mattapan",
+      "station": "place-miltt"
+    },
+    {
+      "at": 122,
+      "route": "Orange",
+      "station": "place-dwnxg"
+    },
+    {
+      "at": 124,
+      "route": "Green-D",
+      "station": "place-rsmnl"
+    },
+    {
+      "at": 125,
+      "route": "Red",
+      "station": "place-fldcr"
+    },
+    {
+      "at": 127,
+      "route": "Orange",
+      "station": "place-rcmnl"
+    },
+    {
+      "at": 129,
+      "route": "Green-B",
+      "station": "place-coecl"
+    },
+    {
+      "at": 131,
+      "route": "Green-D",
+      "station": "place-woodl"
+    },
+    {
+      "at": 136,
+      "route": "Orange",
+      "station": "place-rcmnl"
+    },
+    {
+      "at": 136,
+      "route": "Green-B",
+      "station": "place-chill"
+    },
+    {
+      "at": 136,
+      "route": "Green-C",
+      "station": "place-stpul"
+    },
+    {
+      "at": 138,
+      "route": "Green-D",
+      "station": "place-bcnfd"
+    },
+    {
+      "at": 141,
+      "route": "Green-E",
+      "station": "place-brmnl"
+    },
+    {
+      "at": 143,
+      "route": "Red",
+      "station": "place-davis"
+    },
+    {
+      "at": 143,
+      "route": "Orange",
+      "station": "place-welln"
+    },
+    {
+      "at": 143,
+      "route": "Green-D",
+      "station": "place-unsqu"
+    },
+    {
+      "at": 144,
+      "route": "Green-B",
+      "station": "place-harvd"
+    },
+    {
+      "at": 145,
+      "route": "Green-B",
+      "station": "place-alsgr"
+    },
+    {
+      "at": 150,
+      "route": "Green-B",
+      "station": "place-pktrm"
+    },
+    {
+      "at": 151,
+      "route": "Orange",
+      "station": "place-grnst"
+    },
+    {
+      "at": 153,
+      "route": "Green-C",
+      "station": "place-bndhl"
+    },
+    {
+      "at": 154,
+      "route": "Green-C",
+      "station": "place-hymnl"
+    },
+    {
+      "at": 155,
+      "route": "Green-C",
+      "station": "place-boyls"
+    },
+    {
+      "at": 156,
+      "route": "Red",
+      "station": "place-dwnxg"
+    },
+    {
+      "at": 156,
+      "route": "Red",
+      "station": "place-wlsta"
+    },
+    {
+      "at": 158,
+      "route": "Red",
+      "station": "place-cntsq"
+    },
+    {
+      "at": 158,
+      "route": "Red",
+      "station": "place-andrw"
+    },
+    {
+      "at": 160,
+      "route": "Green-C",
+      "station": "place-bcnwa"
+    },
+    {
+      "at": 162,
+      "route": "Green-B",
+      "station": "place-lake"
+    },
+    {
+      "at": 162,
+      "route": "Green-C",
+      "station": "place-gover"
+    },
+    {
+      "at": 163,
+      "route": "Orange",
+      "station": "place-north"
+    },
+    {
+      "at": 170,
+      "route": "Orange",
+      "station": "place-tumnl"
+    },
+    {
+      "at": 171,
+      "route": "Red",
+      "station": "place-pktrm"
+    },
+    {
+      "at": 172,
+      "route": "Red",
+      "station": "place-portr"
+    },
+    {
+      "at": 172,
+      "route": "Green-E",
+      "station": "place-gilmn"
+    },
+    {
+      "at": 176,
+      "route": "Red",
+      "station": "place-qnctr"
+    },
+    {
+      "at": 176,
+      "route": "Mattapan",
+      "station": "place-matt"
+    },
+    {
+      "at": 176,
+      "route": "Mattapan",
+      "station": "place-cenav"
+    },
+    {
+      "at": 178,
+      "route": "Green-D",
+      "station": "place-longw"
+    },
+    {
+      "at": 179,
+      "route": "Green-E",
+      "station": "place-nuniv"
+    },
+    {
+      "at": 180,
+      "route": "Green-D",
+      "station": "place-longw"
+    },
+    {
+      "at": 184,
+      "route": "Green-B",
+      "station": "place-buest"
+    },
+    {
+      "at": 184,
+      "route": "Green-D",
+      "station": "place-eliot"
+    },
+    {
+      "at": 186,
+      "route": "Green-D",
+      "station": "place-haecl"
+    },
+    {
+      "at": 187,
+      "route": "Red",
+      "station": "place-jfk"
+    },
+    {
+      "at": 191,
+      "route": "Orange",
+      "station": "place-mlmnl"
+    },
+    {
+      "at": 192,
+      "route": "Green-C",
+      "station": "place-smary"
+    },
+    {
+      "at": 200,
+      "route": "Red",
+      "station": "place-jfk"
+    },
+    {
+      "at": 201,
+      "route": "Orange",
+      "station": "place-state"
+    },
+    {
+      "at": 204,
+      "route": "Green-B",
+      "station": "place-chswk"
+    },
+    {
+      "at": 205,
+      "route": "Green-B",
+      "station": "place-hymnl"
+    },
+    {
+      "at": 209,
+      "route": "Green-D",
+      "station": "place-gover"
+    },
+    {
+      "at": 215,
+      "route": "Orange",
+      "station": "place-sull"
+    },
+    {
+      "at": 216,
+      "route": "Green-E",
+      "station": "place-boyls"
+    },
+    {
+      "at": 219,
+      "route": "Orange",
+      "station": "place-jaksn"
+    },
+    {
+      "at": 221,
+      "route": "Green-E",
+      "station": "place-north"
+    },
+    {
+      "at": 223,
+      "route": "Green-E",
+      "station": "place-brmnl"
+    },
+    {
+      "at": 225,
+      "route": "Orange",
+      "station": "place-rugg"
+    },
+    {
+      "at": 227,
+      "route": "Green-D",
+      "station": "place-rsmnl"
+    },
+    {
+      "at": 228,
+      "route": "Green-E",
+      "station": "place-gilmn"
+    },
+    {
+      "at": 229,
+      "route": "Red",
+      "station": "place-brdwy"
+    },
+    {
+      "at": 229,
+      "route": "Orange",
+      "station": "place-welln"
+    },
+    {
+      "at": 231,
+      "route": "Green-B",
+      "station": "place-grigg"
+    },
+    {
+      "at": 231,
+      "route": "Green-B",
+      "station": "place-grigg"
+    },
+    {
+      "at": 233,
+      "route": "Red",
+      "station": "place-pktrm"
+    },
+    {
+      "at": 233,
+      "route": "Orange",
+      "station": "place-haecl"
+    },
+    {
+      "at": 233,
+      "route": "Orange",
+      "station": "place-forhl"
+    },
+    {
+      "at": 233,
+      "route": "Orange",
+      "station": "place-sbmnl"
+    },
+    {
+      "at": 235,
+      "route": "Green-D",
+      "station": "place-armnl"
+    },
+    {
+      "at": 238,
+      "route": "Red",
+      "station": "place-smmnl"
+    },
+    {
+      "at": 241,
+      "route": "Green-D",
+      "station": "place-hymnl"
+    },
+    {
+      "at": 245,
+      "route": "Green-C",
+      "station": "place-kencl"
+    },
+    {
+      "at": 253,
+      "route": "Red",
+      "station": "place-dwnxg"
+    },
+    {
+      "at": 253,
+      "route": "Green-E",
+      "station": "place-prmnl"
+    },
+    {
+      "at": 254,
+      "route": "Green-C",
+      "station": "place-engav"
+    },
+    {
+      "at": 254,
+      "route": "Green-D",
+      "station": "place-river"
+    },
+    {
+      "at": 256,
+      "route": "Green-B",
+      "station": "place-armnl"
+    }
+  ],
+  "journeys": [
+    {
+      "route": "Red",
+      "departure": -78,
+      "arrival": 8,
+      "origin": "place-pktrm",
+      "destination": "place-dwnxg"
+    },
+    {
+      "route": "Green-D",
+      "departure": -60,
+      "arrival": 82,
+      "origin": "place-pktrm",
+      "destination": "place-boyls"
+    },
+    {
+      "route": "Red",
+      "departure": -59,
+      "arrival": 158,
+      "origin": "place-jfk",
+      "destination": "place-andrw"
+    },
+    {
+      "route": "Orange",
+      "departure": -59,
+      "arrival": 40,
+      "origin": "place-sull",
+      "destination": "place-astao"
+    },
+    {
+      "route": "Green-C",
+      "departure": -54,
+      "arrival": 92,
+      "origin": "place-coecl",
+      "destination": "place-hymnl"
+    },
+    {
+      "route": "Orange",
+      "departure": -51,
+      "arrival": 34,
+      "origin": "place-masta",
+      "destination": "place-rugg"
+    },
+    {
+      "route": "Green-C",
+      "departure": -45,
+      "arrival": 74,
+      "origin": "place-smary",
+      "destination": "place-hwsst"
+    },
+    {
+      "route": "Orange",
+      "departure": -44,
+      "arrival": 21,
+      "origin": "place-state",
+      "destination": "place-dwnxg"
+    },
+    {
+      "route": "Green-E",
+      "departure": -42,
+      "arrival": 67,
+      "origin": "place-balsq",
+      "destination": "place-mgngl"
+    },
+    {
+      "route": "Green-E",
+      "departure": -41,
+      "arrival": 99,
+      "origin": "place-lech",
+      "destination": "place-spmnl"
+    },
+    {
+      "route": "Red",
+      "departure": -33,
+      "arrival": 73,
+      "origin": "place-knncl",
+      "destination": "place-chmnl"
+    },
+    {
+      "route": "Red",
+      "departure": -30,
+      "arrival": 103,
+      "origin": "place-portr",
+      "destination": "place-harsq"
+    },
+    {
+      "route": "Green-E",
+      "departure": -30,
+      "arrival": 103,
+      "origin": "place-mfa",
+      "destination": "place-nuniv"
+    },
+    {
+      "route": "Green-D",
+      "departure": -29,
+      "arrival": 131,
+      "origin": "place-waban",
+      "destination": "place-woodl"
+    },
+    {
+      "route": "Green-B",
+      "departure": -25,
+      "arrival": 69,
+      "origin": "place-alsgr",
+      "destination": "place-wrnst"
+    },
+    {
+      "route": "Orange",
+      "departure": -23,
+      "arrival": 105,
+      "origin": "place-north",
+      "destination": "place-ccmnl"
+    },
+    {
+      "route": "Orange",
+      "departure": -22,
+      "arrival": 54,
+      "origin": "place-tumnl",
+      "destination": "place-chncl"
+    },
+    {
+      "route": "Green-C",
+      "departure": -19,
+      "arrival": 154,
+      "origin": "place-kencl",
+      "destination": "place-hymnl"
+    },
+    {
+      "route": "Green-C",
+      "departure": -18,
+      "arrival": 57,
+      "origin": "place-sumav",
+      "destination": "place-bndhl"
+    },
+    {
+      "route": "Green-B",
+      "departure": -7,
+      "arrival": 129,
+      "origin": "place-hymnl",
+      "destination": "place-coecl"
+    },
+    {
+      "route": "Green-E",
+      "departure": -7,
+      "arrival": 105,
+      "origin": "place-gover",
+      "destination": "place-haecl"
+    },
+    {
+      "route": "Orange",
+      "departure": -6,
+      "arrival": 191,
+      "origin": "place-welln",
+      "destination": "place-mlmnl"
+    },
+    {
+      "route": "Red",
+      "departure": -3,
+      "arrival": 172,
+      "origin": "place-harsq",
+      "destination": "place-portr"
+    },
+    {
+      "route": "Green-D",
+      "departure": -3,
+      "arrival": 138,
+      "origin": "place-brkhl",
+      "destination": "place-bcnfd"
+    },
+    {
+      "route": "Green-C",
+      "departure": 0,
+      "arrival": 155,
+      "origin": "place-pktrm",
+      "destination": "place-boyls"
+    },
+    {
+      "route": "Green-D",
+      "departure": 1,
+      "arrival": 99,
+      "origin": "place-north",
+      "destination": "place-haecl"
+    },
+    {
+      "route": "Red",
+      "departure": 5,
+      "arrival": 176,
+      "origin": "place-wlsta",
+      "destination": "place-qnctr"
+    },
+    {
+      "route": "Red",
+      "departure": 8,
+      "arrival": 89,
+      "origin": "place-dwnxg",
+      "destination": "place-sstat"
+    },
+    {
+      "route": "Mattapan",
+      "departure": 13,
+      "arrival": 63,
+      "origin": "place-capst",
+      "destination": "place-matt"
+    },
+    {
+      "route": "Orange",
+      "departure": 15,
+      "arrival": 109,
+      "origin": "place-sbmnl",
+      "destination": "place-grnst"
+    },
+    {
+      "route": "Green-B",
+      "departure": 15,
+      "arrival": 150,
+      "origin": "place-gover",
+      "destination": "place-pktrm"
+    },
+    {
+      "route": "Orange",
+      "departure": 21,
+      "arrival": 101,
+      "origin": "place-dwnxg",
+      "destination": "place-chncl"
+    },
+    {
+      "route": "Red",
+      "departure": 21,
+      "arrival": 158,
+      "origin": "place-knncl",
+      "destination": "place-cntsq"
+    },
+    {
+      "route": "Green-E",
+      "departure": 23,
+      "arrival": 179,
+      "origin": "place-prmnl",
+      "destination": "place-nuniv"
+    },
+    {
+      "route": "Green-B",
+      "departure": 30,
+      "arrival": 205,
+      "origin": "place-coecl",
+      "destination": "place-hymnl"
+    },
+    {
+      "route": "Green-D",
+      "departure": 30,
+      "arrival": 180,
+      "origin": "place-bvmnl",
+      "destination": "place-longw"
+    },
+    {
+      "route": "Orange",
+      "departure": 34,
+      "arrival": 127,
+      "origin": "place-rugg",
+      "destination": "place-rcmnl"
+    },
+    {
+      "route": "Green-B",
+      "departure": 34,
+      "arrival": 184,
+      "origin": "place-bucen",
+      "destination": "place-buest"
+    },
+    {
+      "route": "Green-C",
+      "departure": 35,
+      "arrival": 192,
+      "origin": "place-kntst",
+      "destination": "place-smary"
+    },
+    {
+      "route": "Orange",
+      "departure": 39,
+      "arrival": 163,
+      "origin": "place-ccmnl",
+      "destination": "place-north"
+    },
+    {
+      "route": "Orange",
+      "departure": 39,
+      "arrival": 136,
+      "origin": "place-jaksn",
+      "destination": "place-rcmnl"
+    },
+    {
+      "route": "Orange",
+      "departure": 40,
+      "arrival": 143,
+      "origin": "place-astao",
+      "destination": "place-welln"
+    },
+    {
+      "route": "Green-B",
+      "departure": 40,
+      "arrival": 145,
+      "origin": "place-wrnst",
+      "destination": "place-alsgr"
+    },
+    {
+      "route": "Green-C",
+      "departure": 43,
+      "arrival": 162,
+      "origin": "place-pktrm",
+      "destination": "place-gover"
+    },
+    {
+      "route": "Green-D",
+      "departure": 44,
+      "arrival": 178,
+      "origin": "place-fenwy",
+      "destination": "place-longw"
+    },
+    {
+      "route": "Green-B",
+      "departure": 45,
+      "arrival": 144,
+      "origin": "place-brico",
+      "destination": "place-harvd"
+    },
+    {
+      "route": "Green-B",
+      "departure": 45,
+      "arrival": 136,
+      "origin": "place-sougr",
+      "destination": "place-chill"
+    },
+    {
+      "route": "Green-B",
+      "departure": 46,
+      "arrival": 107,
+      "origin": "place-buest",
+      "destination": "place-bucen"
+    },
+    {
+      "route": "Green-C",
+      "departure": 46,
+      "arrival": 153,
+      "origin": "place-bcnwa",
+      "destination": "place-bndhl"
+    },
+    {
+      "route": "Green-D",
+      "departure": 51,
+      "arrival": 241,
+      "origin": "place-kencl",
+      "destination": "place-hymnl"
+    },
+    {
+      "route": "Orange",
+      "departure": 54,
+      "arrival": 122,
+      "origin": "place-chncl",
+      "destination": "place-dwnxg"
+    },
+    {
+      "route": "Red",
+      "departure": 57,
+      "arrival": 143,
+      "origin": "place-alfcl",
+      "destination": "place-davis"
+    },
+    {
+      "route": "Green-C",
+      "departure": 57,
+      "arrival": 160,
+      "origin": "place-bndhl",
+      "destination": "place-bcnwa"
+    },
+    {
+      "route": "Mattapan",
+      "departure": 58,
+      "arrival": 113,
+      "origin": "place-butlr",
+      "destination": "place-miltt"
+    },
+    {
+      "route": "Green-D",
+      "departure": 58,
+      "arrival": 227,
+      "origin": "place-bcnfd",
+      "destination": "place-rsmnl"
+    },
+    {
+      "route": "Orange",
+      "departure": 60,
+      "arrival": 229,
+      "origin": "place-mlmnl",
+      "destination": "place-welln"
+    },
+    {
+      "route": "Green-E",
+      "departure": 67,
+      "arrival": 172,
+      "origin": "place-mgngl",
+      "destination": "place-gilmn"
+    },
+    {
+      "route": "Red",
+      "departure": 68,
+      "arrival": 200,
+      "origin": "place-shmnl",
+      "destination": "place-jfk"
+    },
+    {
+      "route": "Green-E",
+      "departure": 68,
+      "arrival": 216,
+      "origin": "place-pktrm",
+      "destination": "place-boyls"
+    },
+    {
+      "route": "Red",
+      "departure": 72,
+      "arrival": 156,
+      "origin": "place-sstat",
+      "destination": "place-dwnxg"
+    },
+    {
+      "route": "Red",
+      "departure": 73,
+      "arrival": 171,
+      "origin": "place-chmnl",
+      "destination": "place-pktrm"
+    },
+    {
+      "route": "Red",
+      "departure": 73,
+      "arrival": 187,
+      "origin": "place-andrw",
+      "destination": "place-jfk"
+    },
+    {
+      "route": "Green-C",
+      "departure": 74,
+      "arrival": 101,
+      "origin": "place-hwsst",
+      "destination": "place-kntst"
+    },
+    {
+      "route": "Green-D",
+      "departure": 80,
+      "arrival": 184,
+      "origin": "place-waban",
+      "destination": "place-eliot"
+    },
+    {
+      "route": "Green-D",
+      "departure": 82,
+      "arrival": 235,
+      "origin": "place-boyls",
+      "destination": "place-armnl"
+    },
+    {
+      "route": "Red",
+      "departure": 89,
+      "arrival": 229,
+      "origin": "place-sstat",
+      "destination": "place-brdwy"
+    },
+    {
+      "route": "Green-C",
+      "departure": 92,
+      "arrival": 245,
+      "origin": "place-hymnl",
+      "destination": "place-kencl"
+    },
+    {
+      "route": "Green-D",
+      "departure": 99,
+      "arrival": 209,
+      "origin": "place-haecl",
+      "destination": "place-gover"
+    },
+    {
+      "route": "Orange",
+      "departure": 101,
+      "arrival": 170,
+      "origin": "place-chncl",
+      "destination": "place-tumnl"
+    },
+    {
+      "route": "Green-C",
+      "departure": 101,
+      "arrival": 136,
+      "origin": "place-kntst",
+      "destination": "place-stpul"
+    },
+    {
+      "route": "Green-E",
+      "departure": 102,
+      "arrival": 228,
+      "origin": "place-esomr",
+      "destination": "place-gilmn"
+    },
+    {
+      "route": "Green-E",
+      "departure": 103,
+      "arrival": 253,
+      "origin": "place-nuniv",
+      "destination": "place-prmnl"
+    },
+    {
+      "route": "Orange",
+      "departure": 105,
+      "arrival": 215,
+      "origin": "place-ccmnl",
+      "destination": "place-sull"
+    },
+    {
+      "route": "Green-E",
+      "departure": 105,
+      "arrival": 221,
+      "origin": "place-haecl",
+      "destination": "place-north"
+    },
+    {
+      "route": "Green-E",
+      "departure": 105,
+      "arrival": 141,
+      "origin": "place-fenwd",
+      "destination": "place-brmnl"
+    },
+    {
+      "route": "Mattapan",
+      "departure": 113,
+      "arrival": 176,
+      "origin": "place-miltt",
+      "destination": "place-cenav"
+    },
+    {
+      "route": "Orange",
+      "departure": 122,
+      "arrival": 201,
+      "origin": "place-dwnxg",
+      "destination": "place-state"
+    },
+    {
+      "route": "Red",
+      "departure": 125,
+      "arrival": 238,
+      "origin": "place-fldcr",
+      "destination": "place-smmnl"
+    },
+    {
+      "route": "Orange",
+      "departure": 127,
+      "arrival": 219,
+      "origin": "place-rcmnl",
+      "destination": "place-jaksn"
+    },
+    {
+      "route": "Green-B",
+      "departure": 129,
+      "arrival": 256,
+      "origin": "place-coecl",
+      "destination": "place-armnl"
+    },
+    {
+      "route": "Orange",
+      "departure": 136,
+      "arrival": 225,
+      "origin": "place-rcmnl",
+      "destination": "place-rugg"
+    },
+    {
+      "route": "Green-B",
+      "departure": 136,
+      "arrival": 204,
+      "origin": "place-chill",
+      "destination": "place-chswk"
+    },
+    {
+      "route": "Green-B",
+      "departure": 144,
+      "arrival": 231,
+      "origin": "place-harvd",
+      "destination": "place-grigg"
+    },
+    {
+      "route": "Green-B",
+      "departure": 145,
+      "arrival": 231,
+      "origin": "place-alsgr",
+      "destination": "place-grigg"
+    },
+    {
+      "route": "Green-E",
+      "departure": 150,
+      "arrival": 223,
+      "origin": "place-lngmd",
+      "destination": "place-brmnl"
+    },
+    {
+      "route": "Orange",
+      "departure": 151,
+      "arrival": 233,
+      "origin": "place-grnst",
+      "destination": "place-sbmnl"
+    },
+    {
+      "route": "Orange",
+      "departure": 163,
+      "arrival": 233,
+      "origin": "place-north",
+      "destination": "place-haecl"
+    },
+    {
+      "route": "Red",
+      "departure": 171,
+      "arrival": 253,
+      "origin": "place-pktrm",
+      "destination": "place-dwnxg"
+    },
+    {
+      "route": "Red",
+      "departure": 212,
+      "arrival": 233,
+      "origin": "place-dwnxg",
+      "destination": "place-pktrm"
+    }
+  ]
+}
