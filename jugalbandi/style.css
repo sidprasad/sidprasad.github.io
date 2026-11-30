@@ -4,8 +4,13 @@
   font-display: swap;
 }
 @font-face {
-  font-family: 'Noto Sans Devanagari';
-  src: url('./vendor/noto-sans-devanagari.woff2') format('woff2');
+  font-family: Gloock;
+  src: url('./vendor/gloock.ttf') format('truetype');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'DM Sans';
+  src: url('../numtot/fonts/dm-sans.woff2') format('woff2');
   font-weight: 100 900;
   font-display: swap;
 }
@@ -18,8 +23,8 @@
   --rule: #b9ac8e;
   --sleeve: #913b2e;
   --gold: #f3d396;
-  --serif: 'Tiro Devanagari Hindi', 'Devanagari MT', serif;
-  --sans: 'Noto Sans Devanagari', system-ui, sans-serif;
+  --serif: Gloock, Georgia, serif;
+  --sans: 'DM Sans', system-ui, sans-serif;
   font: 100%/1.5 var(--sans);
   color: var(--ink);
   background: var(--table);
@@ -54,6 +59,7 @@ button:focus-visible, a:focus-visible, [role=tabpanel]:focus-visible { outline: 
   background: var(--sleeve); color: var(--paper); transform: translateZ(1px);
 }
 .cover-title {
+  --serif: 'Tiro Devanagari Hindi', 'Devanagari MT', serif;
   align-self: center; display: flex; align-items: baseline; justify-content: space-between; gap: 3%;
 }
 .cover-title h1 {

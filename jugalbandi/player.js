@@ -1,8 +1,8 @@
 import { DEFAULT_POSITION } from './vendor/chess.js';
 import { BlitzRelay } from './lichess.js';
 import { Duet } from './audio.js?v=2';
-import { phraseFor } from './score.js?v=2';
-import { BoardView, devanagariDigits, drawPhrase, moveName, tracePhrase } from './view.js?v=2';
+import { phraseFor } from './score.js?v=3';
+import { BoardView, drawPhrase, tracePhrase } from './view.js?v=3';
 
 const $ = id => document.getElementById(id);
 const board = new BoardView($('board'));
@@ -14,7 +14,7 @@ let lastMate = null;
 function clock(seconds) {
   if (!Number.isFinite(seconds)) return '−:−−';
   const time = Math.max(0, Math.floor(seconds));
-  return devanagariDigits(Math.floor(time / 60) + ':' + String(time % 60).padStart(2, '0'));
+  return Math.floor(time / 60) + ':' + String(time % 60).padStart(2, '0');
 }
 
 function playCurrent() {
@@ -30,17 +30,17 @@ function showPosition(frame, fresh = false) {
   board.show(frame, fresh);
   $('white-clock').textContent = clock(frame.wc);
   $('black-clock').textContent = clock(frame.bc);
-  const instrument = frame.mover === 'white' ? 'सितार' : 'सरोद';
+  const instrument = frame.mover === 'white' ? 'Sitar' : 'Sarod';
   $('move').textContent = frame.lm
-    ? instrument + ' / ' + devanagariDigits(Math.ceil(frame.ply / 2)) + (frame.mover === 'white' ? '. ' : '… ') + moveName(frame)
-    : 'शुरुआती स्थिति';
+    ? instrument + ' / ' + Math.ceil(frame.ply / 2) + (frame.mover === 'white' ? '. ' : '… ') + frame.san
+    : 'Starting position';
   phraseFor(frame.fen).then(phrase => {
     if (token !== generation) return;
     current.phrase = phrase;
     current.heads = drawPhrase($('notation'), phrase);
     if (fresh) playCurrent();
   }).catch(() => {
-    if (token === generation) showAudioMessage('इस बिसात की तान तैयार नहीं हो पाई।');
+    if (token === generation) showAudioMessage('This browser could not read the position’s musical seed.');
   });
 }
 
@@ -48,31 +48,29 @@ function showGame(selected) {
   game = selected;
   duet.releasePhrase();
   duet.stopCheer();
-  $('cover-caption').textContent = 'राग भूपाली';
   for (const side of ['white', 'black']) {
     const player = game.players?.[side];
-    const name = player?.user?.name || player?.name || (side === 'white' ? 'सफ़ेद' : 'काले');
+    const name = player?.user?.name || player?.name || (side === 'white' ? 'White' : 'Black');
     $(side + '-name').textContent = name;
   }
   $('game-link').href = 'https://lichess.org/' + game.id;
-  $('game-link').textContent = 'लीचेस पर बाज़ी देखें';
+  $('game-link').textContent = 'Game on Lichess';
   showPosition(opening);
 }
 
 function showStatus(status, result) {
-  const format = game?.clock ? ' ' + devanagariDigits((game.clock.initial / 60) + '+' + game.clock.increment) : '';
+  const format = game?.clock ? ' ' + (game.clock.initial / 60) + '+' + game.clock.increment : '';
   const names = {
-    finding: 'ब्लिट्ज़ की बाज़ी ढूँढ़ रहे हैं…', joining: 'बाज़ी से जुड़ रहे हैं…', live: 'लाइव ब्लिट्ज़' + format,
-    retry: 'लीचेस से फिर जुड़ रहे हैं…', rate: 'लीचेस व्यस्त है। एक मिनट में फिर कोशिश होगी।',
-    finished: 'बाज़ी पूरी हुई',
+    finding: 'Finding a blitz game…', joining: 'Joining the game…', live: 'Live blitz' + format,
+    retry: 'Reconnecting to Lichess…', rate: 'Lichess is busy. Retrying in a minute…',
+    finished: 'Game finished',
   };
   if (status === 'finished') {
     const winner = result?.winner;
-    if (winner === 'white' || winner === 'black') names.finished = winner === 'white' ? 'सफ़ेद की जीत' : 'काले की जीत';
-    else if (['draw', 'stalemate'].includes(result?.status?.name)) names.finished = 'बाज़ी बराबरी पर छूटी';
+    if (winner === 'white' || winner === 'black') names.finished = winner === 'white' ? 'White wins' : 'Black wins';
+    else if (['draw', 'stalemate'].includes(result?.status?.name)) names.finished = 'Draw';
     if (result?.status?.name === 'mate') {
-      names.finished = 'शह और मात। ' + names.finished;
-      $('cover-caption').textContent = 'वाह वाह वाह!';
+      names.finished += ' by checkmate. Vah vah vah!';
       if (game && lastMate !== game.id) {
         lastMate = game.id;
         duet.cheer();
@@ -91,7 +89,7 @@ function showAudioMessage(message) {
 }
 
 function transport() {
-  $('listen-label').textContent = starting ? 'लोड हो रहा है…' : duet.playing ? 'रोकें' : 'सुनें';
+  $('listen-label').textContent = starting ? 'Loading…' : duet.playing ? 'Pause' : 'Listen';
   $('listen').setAttribute('aria-pressed', String(duet.playing));
   $('listen').disabled = starting;
 }
@@ -113,7 +111,7 @@ $('listen').onclick = async () => {
     if (await duet.start()) playCurrent();
   } catch {
     duet.stop();
-    showAudioMessage('आवाज़ शुरू नहीं हो पाई। फिर से ‘सुनें’ दबाएँ।');
+    showAudioMessage('Audio could not start. Tap Listen to try again.');
   } finally {
     starting = false;
     transport();
@@ -121,7 +119,7 @@ $('listen').onclick = async () => {
 };
 duet.onInterruption = () => {
   stopSound();
-  showAudioMessage('आवाज़ रुक गई। जारी रखने के लिए ‘सुनें’ दबाएँ।');
+  showAudioMessage('Playback was interrupted. Tap Listen to resume.');
 };
 $('new-game').onclick = () => { duet.stopCheer(); duet.releasePhrase(); relay.next(); };
 $('flip').onclick = () => {
@@ -131,7 +129,7 @@ $('flip').onclick = () => {
   $('front').setAttribute('aria-hidden', String(reverse));
   $('back').setAttribute('aria-hidden', String(!reverse));
   $('flip').setAttribute('aria-expanded', String(reverse));
-  $('flip').textContent = reverse ? 'सामने का कवर' : 'कवर पलटें';
+  $('flip').textContent = reverse ? 'Front cover' : 'Flip sleeve';
   $(reverse ? 'back-title' : 'title').focus({ preventScroll: true });
 };
 const tabs = [...document.querySelectorAll('[role=tab]')];
