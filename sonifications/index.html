@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Sonifications
-description: Music from Boston T arrivals and live Lichess blitz games.
+description: Sonifications of Boston T arrivals, live Lichess blitz, and Delhi air quality.
 canonical_url: https://www.siddharthaprasad.com/sonifications/
 ---
 <h1>{{ page.title }}</h1>
@@ -11,7 +11,8 @@ canonical_url: https://www.siddharthaprasad.com/sonifications/
   <li>
     <h2>
       <a href="{{ record.path | relative_url }}" lang="{{ record.lang }}">
-        <img src="{{ record.path | append: 'sleeve.webp' | relative_url }}" width="600" height="600" alt="">
+        {% assign cover = record.cover | default: 'sleeve.webp' %}
+        <img src="{{ record.path | append: cover | relative_url }}" width="600" height="600" alt="">
         {{ record.title | escape }}
       </a>
     </h2>
