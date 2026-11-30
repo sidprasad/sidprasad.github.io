@@ -1,5 +1,5 @@
 import { FORMS, GROOVES, HORN_ROUTES, KEYS, PATCHES, nextSet, parseChart, voiceChart } from './arrangement.js?v=5';
-import { LINES } from './music.js?v=5';
+import { LINES } from './music.js?v=6';
 
 const $ = id => document.getElementById(id);
 
@@ -131,6 +131,7 @@ export function mountControls(band, audition) {
 
   function refresh() {
     const target = band.requested;
+    $('comp').checked = band.comp;
     $('groove').value = target.style;
     $('drum-kit').value = target.kit;
     $('key').value = target.key;

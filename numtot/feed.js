@@ -1,4 +1,4 @@
-import { family } from './music.js?v=5';
+import { family } from './music.js?v=6';
 
 const endpoint = new URL('https://api-v3.mbta.com/vehicles');
 endpoint.search = new URLSearchParams({

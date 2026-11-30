@@ -67,7 +67,7 @@ export class Band {
     this.volume = .65;
     this.output = new PlaybackSession();
     this.tempo = 108;
-    this.comp = false;
+    this.comp = true;
     this.rotate = false;
     this.enabled = new Set(Object.keys(LINES));
     this.buses = new Map();

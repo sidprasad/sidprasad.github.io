@@ -9,7 +9,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23f5e8c9'/%3E%3Cpath d='M39 14a19 19 0 1 0 0 31' fill='none' stroke='%2318322b' stroke-width='9'/%3E%3Cpath d='M55 25a14 14 0 1 0 0 24' fill='none' stroke='%23ad402e' stroke-width='7'/%3E%3C/svg%3E">
   <link rel="canonical" href="https://www.siddharthaprasad.com/sonifications/numtot/">
   <link rel="stylesheet" href="/numtot/style.css?v=6">
-  <script type="module" src="/numtot/player.js?v=5"></script>
+  <script type="module" src="/numtot/player.js?v=6"></script>
 </head>
 <body>
   <main class="record-player" aria-label="Charlie Cahd">
@@ -42,7 +42,7 @@
           </div>
           <ol id="chord-sheet" aria-label="Chord chart in playing order"></ol>
           <div class="band-options">
-            <label><input type="checkbox" id="comp"> Bass and keys comp between trains</label>
+            <label><input type="checkbox" id="comp" checked> Bass line and chords between stops</label>
             <label><input type="checkbox" id="rotate"> Change set each chorus</label>
           </div>
           <div class="chart-actions">
@@ -73,7 +73,9 @@
 
         <section id="credits" class="credits" role="tabpanel" aria-labelledby="tab-credits" tabindex="0" hidden>
           <h3>The score</h3>
-          <p>Each station cues a short phrase on its line’s instrument. Its rhythm comes from the station and its pitches come from the chord. Green’s B, C, D, and E branches take separate horn parts. The drummer keeps time between stops.</p>
+          <p>The drummer keeps time. In the opening swing set, the bass walks through the chord changes and the electric piano plays short, syncopated chords.</p>
+          <p>An Orange Line stop cues a three-note bass fill. A Red Line or Mattapan stop cues a chord followed by two higher notes. On those accents, the station phrase takes the place of the usual part. Each station sets the rhythm and melodic shape. The chord chart supplies the pitches.</p>
+          <p>Green’s B, C, D, and E branches each cue a different horn. Blue brings in the vibraphone in the opening set.</p>
           <p>A new set moves the key up a fourth and changes the groove and instruments.</p>
           <h3>The recording</h3>
           <p id="record-notes">Recorded station times appear in the log.</p>

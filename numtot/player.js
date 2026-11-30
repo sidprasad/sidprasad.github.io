@@ -1,8 +1,8 @@
-import { followMBTA, FRESH_MS } from './feed.js?v=5';
-import { LINES, Band, family, noteName, routeName } from './music.js?v=5';
+import { followMBTA, FRESH_MS } from './feed.js?v=6';
+import { LINES, Band, family, noteName, routeName } from './music.js?v=6';
 import { PATCHES } from './arrangement.js?v=5';
-import { mountControls } from './arranger-controls.js?v=5';
-import { RailMap } from './map.js?v=5';
+import { mountControls } from './arranger-controls.js?v=6';
+import { RailMap } from './map.js?v=6';
 
 const $ = selector => document.querySelector(selector);
 const band = new Band();

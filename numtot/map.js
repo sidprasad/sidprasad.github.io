@@ -1,4 +1,4 @@
-import { LINES } from './music.js?v=5';
+import { LINES } from './music.js?v=6';
 import { longitudeScale, pointAlong, RailPaths } from './rail-motion.js?v=5';
 
 const coverCenter = [-71.092, 42.371];
