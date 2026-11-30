@@ -100,8 +100,8 @@ I am interested in how programming languages and formal methods can support this
 {% endif %}
 
 <section class="currently" aria-labelledby="sound-projects-title">
-  <h2 class="currently-heading" id="sound-projects-title">Sound Projects</h2>
-  <p><a href="/jugalbandi/">Jugalbandi</a> turns live blitz chess into a duet for sitar and sarod. <a href="/numtot/">Charlie Cahd</a> plays jazz from the movements of the Boston T.</p>
+  <h2 class="currently-heading" id="sound-projects-title"><a href="/sonifications/">Sonifications</a></h2>
+  <p><a href="/sonifications/jugalbandi/" lang="hi">जुगलबंदी</a> turns live blitz chess into a duet for sitar and sarod. <a href="/sonifications/numtot/">Charlie Cahd</a> plays jazz from the movements of the Boston T.</p>
 </section>
 
 <!--

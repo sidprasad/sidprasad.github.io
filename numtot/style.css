@@ -48,6 +48,7 @@ a:hover, .text-button:enabled:hover, .flip:hover, .map-menu summary:hover { colo
 .play:disabled { background: var(--quiet) }
 .play-shape { width: .72rem; height: .8rem; background: currentColor; clip-path: polygon(8% 0,100% 50%,8% 100%) }
 .play.is-playing .play-shape { clip-path: polygon(0 0,35% 0,35% 100%,65% 100%,65% 0,100% 0,100% 100%,0 100%) }
+.shelf-link { margin-top: .55rem; text-align: right; font-size: .88rem }
 .sources { border: 1px solid #667f6d; padding: 0 }
 .sources label { position: relative; cursor: pointer }
 .sources input, .channel input { opacity: 0; position: absolute; width: 1px; height: 1px }

@@ -1,8 +1,25 @@
 import { Chess } from './vendor/chess.js';
 
 const files = 'abcdefgh';
-const pieceNames = { k: 'king', q: 'queen', r: 'rook', b: 'bishop', n: 'knight', p: 'pawn' };
+const fileNames = ['ए', 'बी', 'सी', 'डी', 'ई', 'एफ़', 'जी', 'एच'];
+const pieceNames = { k: 'राजा', q: 'वज़ीर', r: 'हाथी', b: 'ऊँट', n: 'घोड़ा', p: 'प्यादा' };
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+export function devanagariDigits(value) {
+  return String(value).replace(/[0-9]/g, digit => '०१२३४५६७८९'[digit]);
+}
+
+function squareName(square) {
+  return fileNames[files.indexOf(square[0])] + devanagariDigits(square[1]);
+}
+
+export function moveName({ lm, san }) {
+  const check = san?.match(/[+#]$/)?.[0] || '';
+  if (san?.startsWith('O-O')) return (san.startsWith('O-O-O') ? 'लंबी किलेबंदी' : 'छोटी किलेबंदी') + check;
+  const separator = san?.includes('x') ? '×' : '–';
+  const promotion = lm[4] ? '=' + pieceNames[lm[4]] : '';
+  return squareName(lm.slice(0, 2)) + separator + squareName(lm.slice(2, 4)) + promotion + check;
+}
 
 export class BoardView {
   constructor(element) {
@@ -14,7 +31,8 @@ export class BoardView {
         const cell = document.createElement('div');
         cell.className = 'square' + ((files.indexOf(file) + rank) % 2 ? ' dark' : '');
         cell.dataset.square = name;
-        for (const [show, label, position] of [[file === 'a', rank, 'rank'], [rank === 1, file, 'file']]) {
+        const labels = [[file === 'a', devanagariDigits(rank), 'rank'], [rank === 1, fileNames[files.indexOf(file)], 'file']];
+        for (const [show, label, position] of labels) {
           if (!show) continue;
           const coordinate = document.createElement('span');
           coordinate.className = 'coord ' + position;
@@ -41,7 +59,7 @@ export class BoardView {
       cell.querySelector('img')?.remove();
       if (!piece) continue;
       const image = document.createElement('img');
-      image.src = './pieces/' + id + '.svg';
+      image.src = new URL('./pieces/' + id + '.svg', import.meta.url).href;
       image.alt = '';
       image.draggable = false;
       cell.append(image);
@@ -54,8 +72,8 @@ export class BoardView {
       }
     }
     const description = Array.from(pieces, ([square, piece]) =>
-      (piece.color === 'w' ? 'White ' : 'Black ') + pieceNames[piece.type] + ' ' + square);
-    this.element.setAttribute('aria-label', 'Chessboard, White at the bottom. ' + description.join(', '));
+      (piece.color === 'w' ? 'सफ़ेद ' : 'काला ') + pieceNames[piece.type] + ' ' + squareName(square));
+    this.element.setAttribute('aria-label', 'शतरंज की बिसात, नीचे सफ़ेद मोहरे। ' + description.join(', '));
   }
 }
 
@@ -90,7 +108,7 @@ export function drawPhrase(element, phrase) {
   }
   fragment.append(svg('path', { class: 'melody', d: path }), ...heads);
   element.replaceChildren(fragment);
-  element.setAttribute('aria-label', 'Phrase: ' + phrase.notes.map(n => n.name).join(', '));
+  element.setAttribute('aria-label', 'तान के स्वर — ' + phrase.notes.map(n => n.name).join(', '));
   return heads;
 }
 

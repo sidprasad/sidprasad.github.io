@@ -2,7 +2,7 @@ import { Chess } from './vendor/chess.js';
 import { fitPerformances } from './recordings.js';
 
 export const SA = 61; // C sharp, above middle C
-const swaras = ['Sa', 'Re', 'Ga', 'Pa', 'Dha'];
+const swaras = ['सा', 'रे', 'ग', 'प', 'ध'];
 // Tune the sustained swaras to the drone.
 const intervals = [1, 9 / 8, 5 / 4, 3 / 2, 5 / 3].map(ratio => 12 * Math.log2(ratio));
 

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#b5b4a2">
+  <meta name="description" content="लीचेस की शतरंज की बिसात पर राग भूपाली। सफ़ेद की चाल पर सितार, काले की चाल पर सरोद, और साथ में तानपुरा।">
+  <title>जुगलबंदी — सिद्धार्थ प्रसाद</title>
+  <link rel="canonical" href="https://www.siddharthaprasad.com/sonifications/jugalbandi/">
+  <link rel="icon" href="/jugalbandi/pieces/bN.svg" type="image/svg+xml">
+  <link rel="preload" href="/jugalbandi/vendor/tiro-devanagari-hindi.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/jugalbandi/style.css?v=2">
+</head>
+<body>
+  <main class="record-player" aria-label="जुगलबंदी">
+    <div class="package">
+      <div class="jacket" id="jacket">
+        <section class="face front" id="front" aria-labelledby="title">
+          <header class="cover-title">
+            <h1 id="title" tabindex="-1">जुगलबंदी</h1>
+            <p id="cover-caption">राग भूपाली</p>
+          </header>
+          <div id="board" class="board" role="img" aria-label="शतरंज की बिसात, नीचे सफ़ेद मोहरे"></div>
+        </section>
+        <section class="face back" id="back" aria-labelledby="back-title" aria-hidden="true" inert>
+          <h2 id="back-title" tabindex="-1">रिकॉर्ड का परिचय</h2>
+          <div class="tabs" role="tablist" aria-label="रिकॉर्ड का परिचय">
+            <button id="tab-score" type="button" role="tab" aria-controls="score" aria-selected="true">स्वरलिपि</button>
+            <button id="tab-game" type="button" role="tab" aria-controls="game" aria-selected="false" tabindex="-1">बाज़ी</button>
+            <button id="tab-credits" type="button" role="tab" aria-controls="credits" aria-selected="false" tabindex="-1">श्रेय</button>
+          </div>
+          <section id="score" class="panel" role="tabpanel" tabindex="0" aria-labelledby="tab-score">
+            <div class="score-head"><h3>इस चाल की तान</h3><span id="move">शुरुआती स्थिति</span></div>
+            <svg id="notation" viewBox="0 0 440 106" role="img" aria-label="तान के स्वर"></svg>
+            <div class="tuning"><span>राग भूपाली</span><span>तानपुरे का सा — सी शार्प</span></div>
+            <p>सफ़ेद की चाल पर सितार बजता है, काले की चाल पर सरोद। दो चालों के बीच तानपुरा गूँजता रहता है।</p>
+            <p>प्यादों की जगह से तान की शुरुआत तय होती है। उसकी लय, मींड और आख़िरी सुर बिसात की पूरी स्थिति पर निर्भर हैं। वही स्थिति लौटे तो वही तान सुनाई देती है।</p>
+          </section>
+          <section id="game" class="panel" role="tabpanel" tabindex="0" aria-labelledby="tab-game" hidden>
+            <div class="player white">
+              <span class="stone" aria-hidden="true"></span>
+              <div class="player-id"><strong id="white-name" dir="auto">सफ़ेद</strong><span>सफ़ेद मोहरे / सितार</span></div>
+              <span class="clock" id="white-clock" aria-label="सफ़ेद की घड़ी">−:−−</span>
+            </div>
+            <div class="player black">
+              <span class="stone" aria-hidden="true"></span>
+              <div class="player-id"><strong id="black-name" dir="auto">काले</strong><span>काले मोहरे / सरोद</span></div>
+              <span class="clock" id="black-clock" aria-label="काले की घड़ी">−:−−</span>
+            </div>
+            <p>हर बार <a href="https://lichess.org/tv/blitz">लीचेस टीवी</a> पर चल रही ब्लिट्ज़ बाज़ियों में से कोई एक चुनी जाती है। यहाँ बिसात तीन चाल पीछे दिखती है। घड़ियाँ आख़िरी चाल का समय दिखाती हैं। बाज़ी ख़त्म होते ही अगली शुरू हो जाती है।</p>
+          </section>
+          <section id="credits" class="panel" role="tabpanel" tabindex="0" aria-labelledby="tab-credits" hidden>
+            <h3>रिकॉर्डिंग</h3>
+            <p>सितार की मींड <a href="https://freesound.org/people/Kaiho/sounds/37715/">काइहो की ‘सितार लॉन्ग’</a> से ली गई है (<a href="https://creativecommons.org/licenses/by/3.0/">सीसी बाय ३.०</a>)। कुछ बोल <a href="https://freesound.org/people/jonsept/sounds/418063/">जॉनसेप्ट</a> और <a href="https://github.com/sfzinstruments/Discord-SFZ-GM-Bank/tree/master/Discord%20GM/Melodic/105-Sitar">डॉ. नारायण भगवान रायकर</a> की रिकॉर्डिंग से हैं (सीसी०)।</p>
+            <p>सरोद पर <a href="https://archive.org/details/RTFM-Fair/track06.wav">उमा गुहा का बजाया राग श्री</a> है, जिसे देब रॉय ने रिकॉर्ड किया था (<a href="https://creativecommons.org/licenses/by/4.0/">सीसी बाय ४.०</a>)। सितार और सरोद के छोटे अंश लेकर उनकी ध्वनि छानी गई है और सुर इस राग के अनुसार बदले गए हैं।</p>
+            <p><a href="https://freesound.org/people/sankalp/sounds/153263/">संकल्प गुलाटी की ‘अकूस्टिक तानपुरा ४’</a> का सुर मिलाकर उसके दोनों सिरे जोड़े गए हैं, ताकि नाद लगातार गूँजता रहे (<a href="https://creativecommons.org/licenses/by/4.0/">सीसी बाय ४.०</a>)।</p>
+            <p>मात पर सुनाई देने वाला ‘वाह’ <a href="https://www.bible.com/audio-bible/1980/MRK.15.IRVHIN">हिंदी बाइबिल की रिकॉर्डिंग, मरकुस १५:२९</a> से लिया गया है (© २०१९ ब्रिज कनेक्टिविटी सॉल्यूशन्स)। इस अंश में वही शब्द तीन बार दोहराया गया है। <a href="https://creativecommons.org/licenses/by-sa/4.0/">सीसी बाय-एसए ४.०</a>।</p>
+            <h3>आवरण</h3>
+            <p><a href="https://commons.wikimedia.org/wiki/Template:SVG_chess_pieces">मोहरों के चित्र कॉलिन एम. एल. बर्नेट के हैं</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/">सीसी बाय-एसए ३.०</a>)। बिसात की स्थिति पढ़ने के लिए <a href="https://github.com/jhlywa/chess.js">चेस.जेएस</a> का इस्तेमाल हुआ है।</p>
+            <p><a href="/">सिद्धार्थ प्रसाद</a></p>
+          </section>
+        </section>
+      </div>
+    </div>
+    <div class="transport" role="group" aria-label="रिकॉर्ड के नियंत्रण">
+      <button type="button" class="listen" id="listen" aria-pressed="false">
+        <span class="play-icon" aria-hidden="true"></span><span id="listen-label">सुनें</span>
+      </button>
+      <button type="button" class="new-game" id="new-game">नई बाज़ी</button>
+      <button type="button" class="flip" id="flip" aria-controls="back" aria-expanded="false">कवर पलटें</button>
+    </div>
+    <div class="feed-info">
+      <span role="status" id="game-status">ब्लिट्ज़ की बाज़ी ढूँढ़ रहे हैं…</span>
+      <a id="game-link" href="https://lichess.org/tv/blitz" target="_blank" rel="noopener">लीचेस</a>
+      <a href="/sonifications/">सभी रिकॉर्ड</a>
+    </div>
+    <p class="message" id="audio-error" role="status" hidden></p>
+    <noscript><p>बिसात देखने और जुगलबंदी सुनने के लिए जावास्क्रिप्ट चालू करें।</p></noscript>
+  </main>
+  <script type="module" src="/jugalbandi/player.js?v=2"></script>
+</body>
+</html>

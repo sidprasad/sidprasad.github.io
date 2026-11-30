@@ -60,11 +60,14 @@ export class Duet {
     if (this.loading) return this.loading;
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 22000);
-    this.loading = Promise.all(recordingNames.map(async name => {
+    const load = async name => {
       const response = await fetch(new URL('./audio/' + name + '.wav', import.meta.url), { signal: controller.signal });
       if (!response.ok) throw new Error('Could not load the recording of ' + name);
       return [name, await ctx.decodeAudioData(await response.arrayBuffer())];
-    })).then(entries => new Map(entries)).catch(error => {
+    };
+    this.loading = Promise.all([
+      ...recordingNames.map(load), load('vaah').catch(() => ['vaah', null]),
+    ]).then(entries => new Map(entries)).catch(error => {
       this.loading = null;
       controller.abort();
       throw error;
@@ -178,9 +181,30 @@ export class Duet {
     return begin;
   }
 
+  cheer() {
+    const clip = this.samples?.get('vaah');
+    if (!this.playing || !clip || this.ctx.state !== 'running') return;
+    this.stopCheer();
+    const voice = this.ctx.createBufferSource();
+    voice.buffer = clip;
+    voice.connect(this.bus);
+    voice.onended = () => {
+      voice.disconnect();
+      if (this.voice === voice) this.voice = null;
+    };
+    this.voice = voice;
+    voice.start(this.ctx.currentTime + .55);
+  }
+
+  stopCheer() {
+    this.voice?.stop();
+    this.voice = null;
+  }
+
   stop() {
     this.generation++;
     this.playing = false;
+    this.stopCheer();
     this.releasePhrase(true);
     if (this.drone) {
       const drone = this.drone, bus = this.bus, room = this.room, t = this.ctx.currentTime;
