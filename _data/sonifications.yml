@@ -7,3 +7,9 @@
   lang: en
   path: /sonifications/jugalbandi/
   caption: Lichess blitz for sitar and sarod
+
+- title: A.I.R.
+  lang: en
+  path: /sonifications/air/
+  cover: sleeve.svg
+  caption: Akashvani Live News through Delhi’s air

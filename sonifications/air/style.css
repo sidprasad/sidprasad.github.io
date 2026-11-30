@@ -1,0 +1,84 @@
+@font-face {
+  font-family: "DM Sans";
+  src: url("/numtot/fonts/dm-sans.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+:root {
+  color-scheme: light;
+  --table: #b8b2a5;
+  --ink: #251d18;
+  --paper: #f4e6ce;
+  --sleeve: #56291f;
+  --amber: #ffd488;
+  font: 100%/1.5 "DM Sans", system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--table);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; min-height: 100vh; min-height: 100svh; display: grid; place-items: center; }
+button, a, input { touch-action: manipulation; }
+h1, h2, p, fieldset { margin: 0; }
+a { color: inherit; text-underline-offset: .2em; }
+button { font: inherit; color: inherit; cursor: pointer; }
+button:disabled { opacity: .64; cursor: wait; }
+:focus-visible { outline: 3px solid #075267; outline-offset: 3px; }
+h1:focus, h2:focus { outline: none; }
+.sr-only, .modes input {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+.record-player {
+  width: min(42rem, calc(100% - 2rem), max(25rem, calc(100svh - 9rem)));
+  padding-block: clamp(1rem, 3svh, 2rem);
+}
+.jacket { container-type: inline-size; border: 1px solid var(--ink); box-shadow: 2px 4px 0 #37231f40; }
+.cover {
+  aspect-ratio: 1;
+  background: var(--sleeve);
+  color: var(--paper);
+  padding: 6.7% 6.4% 5.4%;
+  display: grid;
+  grid-template-rows: 1fr auto auto;
+}
+.cover header { display: flex; align-items: start; justify-content: space-between; gap: .5rem; }
+.cover h1 { font: 700 22cqw/.85 Georgia, serif; letter-spacing: -.09em; }
+.cover header p { text-align: right; font-size: clamp(.8rem, 3cqw, 1.2rem); line-height: 1.25; }
+.cover-details {
+  display: flex; justify-content: space-between; gap: .5rem; margin-bottom: 2.6cqw;
+  padding-bottom: 1.3cqw; border-bottom: 1px solid #f4e6ce6b;
+  font-size: clamp(.81rem, 3cqw, 1.09rem); font-variant-numeric: tabular-nums;
+}
+#reading { text-align: right; color: var(--amber); }
+#chart { display: block; width: 100%; }
+#chart text { fill: currentColor; font-size: 17px; }
+#chart .numbers { text-anchor: end; }
+#chart .times text:nth-child(2) { text-anchor: middle; }
+#chart .times text:last-child { text-anchor: end; }
+#chart .chart-caption { font-size: 16px; letter-spacing: .055em; }
+.axis { stroke: currentColor; fill: none; opacity: .62; }
+#trace { stroke: var(--amber); fill: none; stroke-width: 2.8; stroke-linejoin: round; stroke-linecap: round; }
+#cursor { stroke: var(--paper); opacity: .72; stroke-dasharray: 4 5; fill: none; }
+#point { fill: var(--amber); stroke: var(--sleeve); stroke-width: 2; }
+.notes { aspect-ratio: 1; padding: 6.7% 6.4%; overflow: auto; background: var(--paper); }
+.notes h2 { font: 700 clamp(2.2rem, 10cqw, 4.2rem)/1 Georgia, serif; letter-spacing: -.07em; }
+.notes p { margin-top: 1em; }
+.transport, .feed-info { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem .75rem; }
+.transport { margin-top: .8rem; }
+.listen { border: 1px solid var(--ink); border-radius: 2px; min-width: 5rem; min-height: 2.65rem; padding: .36rem .65rem; background: var(--ink); color: var(--paper); font-weight: 650; }
+.modes { display: flex; border: 1px solid #67584a; padding: 0; }
+.modes label { cursor: pointer; }
+.modes span { display: block; padding: .37rem .48rem; }
+.modes input:checked + span { background: var(--paper); }
+.modes input:focus-visible + span { outline: 3px solid #075267; outline-offset: 2px; }
+.compare { display: flex; align-items: center; gap: .26rem; cursor: pointer; }
+.compare input { accent-color: var(--sleeve); }
+.flip { margin-left: auto; border: 0; background: none; padding: .4rem 0; text-decoration: underline; text-underline-offset: .2em; }
+.feed-info, .message { margin-top: .45rem; font-size: .89rem; color: #41372e; }
+.feed-info { justify-content: space-between; }
+.message:empty { display: none; }
+@media (max-width: 32rem) {
+  .transport { font-size: .86rem; gap: .38rem .55rem; }
+  .flip { margin-left: 0; }
+}
