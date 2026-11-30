@@ -576,6 +576,35 @@ main > .publication-card,
   gap: 20px; /* Space between project cards */
 }
 
+/* Sonification covers link to their players. */
+.sonification-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1.75rem;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 2rem;
+}
+
+.sonification-list h2 {
+  margin: 0;
+  font-size: 1.25em;
+  line-height: 1.4;
+}
+
+.sonification-list a,
+.sonification-list img {
+  display: block;
+}
+
+.sonification-list img {
+  margin-bottom: 0.55rem;
+}
+
+.sonification-list p {
+  margin: 0.2rem 0 0;
+}
+
 /* Individual project card */
 .project-card {
   background-color: #f8f9fa; /* Default background color */

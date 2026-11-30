@@ -1,33 +1,21 @@
 ---
-layout: none
+layout: default
+title: Sonifications
+description: Music from Boston T arrivals and live Lichess blitz games.
+canonical_url: https://www.siddharthaprasad.com/sonifications/
 ---
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#eae7da">
-  <meta name="description" content="Siddhartha Prasad’s record shelf. Live data from trains and chess games plays the music.">
-  <title>Sonifications — Siddhartha Prasad</title>
-  <link rel="canonical" href="https://www.siddharthaprasad.com/sonifications/">
-  <link rel="stylesheet" href="./shelf.css">
-</head>
-<body>
-  <main class="collection">
-    <header>
-      <h1>Sonifications</h1>
-      <a class="home" href="/">Siddhartha Prasad</a>
-    </header>
-    <ul class="shelves" aria-label="Record shelf">
-      {% for record in site.data.sonifications %}
-      <li>
-        <a class="release" href="{{ record.path | relative_url }}">
-          <img src="{{ record.path | append: 'sleeve.webp' | relative_url }}" width="600" height="600" lang="{{ record.lang }}" alt="{{ record.title | escape }}">
-          <span class="caption">{{ record.caption | escape }}</span>
-        </a>
-      </li>
-      {% endfor %}
-    </ul>
-  </main>
-</body>
-</html>
+<h1>{{ page.title }}</h1>
+
+<ul class="sonification-list" role="list">
+  {% for record in site.data.sonifications %}
+  <li>
+    <h2>
+      <a href="{{ record.path | relative_url }}" lang="{{ record.lang }}">
+        <img src="{{ record.path | append: 'sleeve.webp' | relative_url }}" width="600" height="600" alt="">
+        {{ record.title | escape }}
+      </a>
+    </h2>
+    <p>{{ record.caption | escape }}</p>
+  </li>
+  {% endfor %}
+</ul>
