@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#b5b4a2">
+  <meta name="description" content="A live Hindustani chess duet. White plays sitar, Black plays sarod, and each position in a Lichess blitz game writes a phrase in Raga Bhupali.">
+  <title>Jugalbandi — Siddhartha Prasad</title>
+  <link rel="icon" href="./pieces/bN.svg" type="image/svg+xml">
+  <link rel="preload" href="./vendor/gloock.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main class="record-player" aria-label="Jugalbandi">
+    <div class="package">
+      <div class="vinyl" aria-hidden="true"></div>
+      <div class="jacket" id="jacket">
+        <section class="face front" id="front" aria-labelledby="title">
+          <header class="cover-title">
+            <h1 id="title" tabindex="-1">Jugalbandi</h1>
+            <p>Raga<br>Bhupali</p>
+          </header>
+          <div class="cover-art">
+            <div class="cover-parts">
+              <div class="string-print" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+              <dl>
+                <dt>White</dt><dd>Sitar</dd>
+                <dt>Black</dt><dd>Sarod</dd>
+                <dt>Drone</dt><dd>Tanpura</dd>
+              </dl>
+            </div>
+            <div id="board" class="board" role="img" aria-label="Chessboard, White at the bottom"></div>
+          </div>
+        </section>
+        <section class="face back" id="back" aria-labelledby="back-title" aria-hidden="true" inert>
+          <h2 id="back-title" tabindex="-1">Liner notes</h2>
+          <div class="tabs" role="tablist" aria-label="Liner notes">
+            <button id="tab-score" type="button" role="tab" aria-controls="score" aria-selected="true">Score</button>
+            <button id="tab-game" type="button" role="tab" aria-controls="game" aria-selected="false" tabindex="-1">Game</button>
+            <button id="tab-credits" type="button" role="tab" aria-controls="credits" aria-selected="false" tabindex="-1">Credits</button>
+          </div>
+          <section id="score" class="panel" role="tabpanel" tabindex="0" aria-labelledby="tab-score">
+            <div class="score-head"><h3>Position phrase</h3><span id="move">Starting position</span></div>
+            <svg id="notation" viewBox="0 0 440 102" role="img" aria-label="Melodic contour"></svg>
+            <div class="tuning"><span>Raga Bhupali</span><span>Tanpura in C♯</span></div>
+            <p>The pawns choose the opening figure. The full board position chooses its ending, rhythm, and slides. When a position returns, you hear its phrase again.</p>
+            <p>Both players share the five notes Sa, Re, Ga, Pa, and Dha. The tanpura keeps sounding while they think.</p>
+          </section>
+          <section id="game" class="panel" role="tabpanel" tabindex="0" aria-labelledby="tab-game" hidden>
+            <div class="player white">
+              <span class="stone" aria-hidden="true"></span>
+              <div class="player-id"><strong id="white-name">White</strong><span>White / Sitar</span></div>
+              <span class="clock" id="white-clock" aria-label="White clock">−:−−</span>
+            </div>
+            <div class="player black">
+              <span class="stone" aria-hidden="true"></span>
+              <div class="player-id"><strong id="black-name">Black</strong><span>Black / Sarod</span></div>
+              <span class="clock" id="black-clock" aria-label="Black clock">−:−−</span>
+            </div>
+            <p>Each game is drawn at random from <a href="https://lichess.org/tv/blitz">Lichess’s blitz TV pool</a>. The spectator feed trails play by three moves. The clocks show the time reported with the last move. Another game follows when this one ends.</p>
+          </section>
+          <section id="credits" class="panel" role="tabpanel" tabindex="0" aria-labelledby="tab-credits" hidden>
+            <h3>The recordings</h3>
+            <p>Sitar gestures from <a href="https://freesound.org/people/Kaiho/sounds/37715/">Sitar long by Kaiho</a>, under <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Additional strokes from <a href="https://freesound.org/people/jonsept/sounds/418063/">Raw Sitar Hits by jonsept</a> and <a href="https://github.com/sfzinstruments/Discord-SFZ-GM-Bank/tree/master/Discord%20GM/Melodic/105-Sitar">Dr. Narayan Bhagawan Raikar</a>, both CC0.</p>
+            <p>Sarod from <a href="https://archive.org/details/RTFM-Fair/track06.wav">Uma Guha’s performance of Raga Sri, recorded by Deb Roy</a>, under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The sitar and sarod excerpts are trimmed, filtered, and pitched into this score.</p>
+            <p><a href="https://freesound.org/people/sankalp/sounds/153263/">Acoustic Tanpura 4 by Sankalp Gulati</a>, under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Trimmed, tuned, and crossfaded for the drone.</p>
+            <h3>The sleeve</h3>
+            <p><a href="https://commons.wikimedia.org/wiki/Template:SVG_chess_pieces">Chess pieces by Colin M. L. Burnett</a>, under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>. Positions read with <a href="https://github.com/jhlywa/chess.js">chess.js</a>.</p>
+            <p><a href="/">Siddhartha Prasad</a></p>
+          </section>
+        </section>
+      </div>
+    </div>
+    <div class="transport" aria-label="Record controls">
+      <button type="button" class="listen" id="listen" aria-pressed="false">
+        <span class="play-icon" aria-hidden="true"></span><span id="listen-label">Listen</span>
+      </button>
+      <button type="button" class="new-game" id="new-game">New game</button>
+      <button type="button" class="flip" id="flip" aria-controls="back" aria-expanded="false">Flip sleeve</button>
+    </div>
+    <div class="feed-info"><span role="status" id="game-status">Finding a blitz game…</span><a id="game-link" href="https://lichess.org/tv/blitz" target="_blank" rel="noopener">Lichess</a></div>
+    <p class="message" id="audio-error" role="status" hidden></p>
+    <noscript><p>This live duet needs JavaScript for the board and audio.</p></noscript>
+  </main>
+  <script type="module" src="./player.js"></script>
+</body>
+</html>
