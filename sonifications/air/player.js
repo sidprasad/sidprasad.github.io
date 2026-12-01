@@ -6,7 +6,7 @@ const byId = (id) => document.getElementById(id);
 const radio = byId('radio');
 const listen = byId('listen');
 const original = byId('original');
-const xAt = (i) => 38 + i * 466 / 23;
+const xAt = (index, length) => 38 + index * 466 / Math.max(1, length - 1);
 const yAt = (value) => 232 - Math.min(value, 500) * 220 / 500;
 const shortTime = new Intl.DateTimeFormat('en-GB', {
   timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit',
@@ -15,7 +15,14 @@ const fullTime = new Intl.DateTimeFormat('en-GB', {
   timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit',
 });
 
+const monthLabel = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', month: 'short', year: '2-digit' });
+const dayLabel = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short', year: 'numeric' });
+const replayDuration = 90000;
+
 let readings;
+let annual;
+let annualFailed = false;
+let annualRequest;
 let loadFailed = false;
 let mode = 'live';
 let active = false;
@@ -41,48 +48,93 @@ function setSound(aqi) {
   breakup.port.postMessage(amount);
 }
 
-function drawChart(hours) {
-  const path = hours.map(({ aqi }, index) => {
+function timeline() {
+  return mode === 'replay' ? (replay?.days ?? annual) : readings?.hours;
+}
+
+function drawChart() {
+  const points = timeline() ?? [];
+  const yearly = mode === 'replay';
+  const label = yearly ? monthLabel : shortTime;
+  byId('chart-title').textContent = yearly ? 'Delhi citywide AQI over 12 months' : 'Delhi air quality over the last 24 hours';
+  byId('cover-source').textContent = yearly ? 'Delhi · Citywide' : 'Delhi · Sirifort';
+  byId('chart-caption').textContent = yearly ? 'INDIA AQI · DAILY CPCB BULLETINS' : 'INDIA AQI · 24 HOURLY READINGS · IST';
+  const path = points.map(({ aqi }, index) => {
     if (aqi === null) return '';
-    const x = xAt(index);
+    const x = xAt(index, points.length).toFixed(2);
     const y = yAt(aqi);
-    const connected = index > 0 && hours[index - 1].aqi !== null;
+    const connected = index > 0 && points[index - 1].aqi !== null;
     return connected ? `L${x},${y}` : `M${x},${y}h.01`;
   }).join(' ');
   byId('trace').setAttribute('d', path);
-  for (const [id, index] of [['chart-start', 0], ['chart-middle', 12], ['chart-end', 23]]) {
-    byId(id).textContent = shortTime.format(hours[index].time);
+  const end = points.length - 1;
+  for (const [id, index] of [['chart-start', 0], ['chart-middle', Math.round(end / 2)], ['chart-end', end]]) {
+    byId(id).textContent = points[index] ? label.format(points[index].time) : '';
   }
-  const values = hours.map((hour) => hour.aqi).filter((aqi) => aqi !== null);
+  const values = points.map(({ aqi }) => aqi).filter((aqi) => aqi !== null);
   byId('chart-description').textContent = values.length
-    ? `Hourly Sirifort AQI from ${Math.min(...values)} to ${Math.max(...values)}. ${values.length} of 24 hours available.`
-    : 'No hourly readings available.';
+    ? `${yearly ? 'Daily Delhi' : 'Hourly Sirifort'} AQI from ${Math.min(...values)} to ${Math.max(...values)}. ${values.length} of ${points.length} ${yearly ? 'days' : 'hours'} available.`
+    : yearly && !annualFailed ? 'Loading daily Delhi AQI.' : 'No AQI readings available.';
 }
 
 function update() {
-  const timeline = replay?.hours ?? readings?.hours;
-  const index = replay?.index ?? 23;
-  const historical = timeline?.[index];
+  const points = timeline();
+  const index = replay?.index ?? ((points?.length ?? 1) - 1);
+  const historical = points?.[index];
   const latest = readings?.latest;
+  const yearly = mode === 'replay';
   const fresh = latest && !loadFailed && Date.now() - latest.time <= staleAfter;
-  const selected = mode === 'replay' ? historical : latest;
+  const selected = yearly ? historical : latest;
   const value = selected?.aqi ?? null;
-  const aqi = mode === 'replay' || fresh ? value : null;
   const time = selected?.time;
-  byId('reading').textContent = value === null ? 'AQI unavailable' : `${value} AQI`;
-  byId('aqi-status').textContent = time
-    ? `${fullTime.format(time)} IST${mode === 'live' && !fresh ? ' · live data delayed' : value === null ? ' · no reading' : ''}`
-    : loadFailed ? 'AQI feed unavailable' : 'Waiting for a reading…';
+  const pending = yearly ? !annual && !annualFailed : !readings && !loadFailed;
+  byId('reading').textContent = value === null ? (pending ? 'Loading AQI…' : 'AQI unavailable') : `${value} AQI`;
+  const status = byId('aqi-status');
+  status.setAttribute('aria-live', replay ? 'off' : 'polite');
+  if (time) {
+    status.textContent = yearly ? `${dayLabel.format(time)}${value === null ? ' · no bulletin' : ''}`
+      : `${fullTime.format(time)} IST${fresh ? '' : ' · live data delayed'}`;
+  } else {
+    status.textContent = pending ? (yearly ? 'Loading daily Delhi AQI…' : 'Connecting to Delhi…')
+      : yearly ? 'Delhi AQI archive unavailable' : 'Live Sirifort AQI unavailable';
+  }
   const cursor = byId('cursor');
   const point = byId('point');
   cursor.toggleAttribute('hidden', !replay);
-  cursor.setAttribute('d', `M${xAt(index)},12V232`);
-  point.toggleAttribute('hidden', !historical || historical.aqi === null);
-  if (historical?.aqi != null) {
-    point.setAttribute('cx', xAt(index));
-    point.setAttribute('cy', yAt(historical.aqi));
+  point.toggleAttribute('hidden', historical?.aqi == null);
+  if (points?.length) {
+    const x = xAt(index, points.length);
+    cursor.setAttribute('d', `M${x},12V232`);
+    if (historical?.aqi != null) {
+      point.setAttribute('cx', x);
+      point.setAttribute('cy', yAt(historical.aqi));
+    }
   }
-  setSound(aqi);
+  setSound(yearly ? (replay ? value : null) : (fresh ? value : null));
+}
+
+async function loadAnnual() {
+  if (annual) return annual;
+  annualRequest ??= (async () => {
+    annualFailed = false;
+    try {
+      const response = await fetch(`${backend}/api/aqi-year`, { signal: AbortSignal.timeout(22000) });
+      if (!response.ok) throw new Error('AQI archive request failed');
+      const { days } = await response.json();
+      if (!days?.some(({ aqi }) => aqi !== null)) throw new Error('AQI archive is empty');
+      annual = days;
+    } catch {
+      annualFailed = true;
+    } finally {
+      annualRequest = undefined;
+      if (mode === 'replay') {
+        drawChart();
+        update();
+      }
+    }
+    return annual;
+  })();
+  return annualRequest;
 }
 
 async function refresh() {
@@ -91,35 +143,39 @@ async function refresh() {
     if (!response.ok) throw new Error('AQI request failed');
     readings = await response.json();
     loadFailed = false;
-    if (!replay) drawChart(readings.hours);
+    if (mode === 'live') drawChart();
   } catch {
     loadFailed = true;
   }
-  update();
+  if (mode === 'live') update();
   setTimeout(refresh, 120000);
 }
 
 function stopReplay() {
   clearInterval(replayTick);
   replay = undefined;
-  if (readings) drawChart(readings.hours);
 }
 
-function startReplay() {
+async function startReplay() {
+  const attempt = session;
+  const days = annual ?? await loadAnnual();
+  if (attempt !== session || mode !== 'replay' || !active) return;
+  if (!days) {
+    stopRadio('Daily Delhi AQI is unavailable. Try again.');
+    return;
+  }
   stopReplay();
-  if (!readings?.hours.some(({ aqi }) => aqi !== null)) return;
-  replay = { hours: readings.hours, index: 0, started: performance.now() };
-  drawChart(replay.hours);
+  replay = { days, index: 0, started: performance.now() };
+  drawChart();
   replayTick = setInterval(() => {
-    const index = Math.floor((performance.now() - replay.started) / 1000);
-    if (index >= 24) {
-      stopReplay();
+    const index = Math.floor((performance.now() - replay.started) * days.length / replayDuration);
+    if (index >= days.length) {
       stopRadio('Replay finished.');
     } else if (index !== replay.index) {
       replay.index = index;
       update();
     }
-  }, 80);
+  }, 45);
   update();
 }
 
@@ -177,11 +233,8 @@ function stopRadio(message = '') {
 }
 
 async function startRadio() {
-  if (mode === 'replay' && !readings?.hours.some(({ aqi }) => aqi !== null)) {
-    byId('audio-status').textContent = 'No hourly AQI readings are available for replay.';
-    return;
-  }
   const attempt = ++session;
+  if (mode === 'replay') loadAnnual();
   active = true;
   listen.textContent = 'Cancel';
   byId('audio-status').textContent = 'Tuning to Akashvani…';
@@ -232,8 +285,10 @@ original.addEventListener('change', update);
 for (const input of document.querySelectorAll('[name="mode"]')) {
   input.addEventListener('change', () => {
     mode = input.value;
-    if (mode === 'replay' && listen.getAttribute('aria-pressed') === 'true') startReplay();
     if (mode === 'live') stopReplay();
+    else if (listen.getAttribute('aria-pressed') === 'true') startReplay();
+    else loadAnnual();
+    drawChart();
     update();
   });
 }
