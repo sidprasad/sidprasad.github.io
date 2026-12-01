@@ -5,9 +5,8 @@ const hlsIntegrity = 'sha384-iZBI1/lW9u8FcBjxuQ8nPTsU7TXhZNtzkV8H3gQHSTgz+VYQoKW
 const byId = (id) => document.getElementById(id);
 const radio = byId('radio');
 const listen = byId('listen');
-const original = byId('original');
-const xAt = (index, length) => 52 + index * 452 / Math.max(1, length - 1);
-const yAt = (value) => 232 - Math.min(value, 500) * 220 / 500;
+const xAt = (index, length) => 80 + index * 452 / Math.max(1, length - 1);
+const yAt = (value) => 308 - Math.min(value, 500) * 292 / 500;
 const shortTime = new Intl.DateTimeFormat('en-GB', {
   timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit',
 });
@@ -23,6 +22,7 @@ const categories = [
   [50, 'good'], [100, 'satisfactory'], [200, 'moderate'],
   [300, 'poor'], [400, 'very poor'], [500, 'severe'],
 ];
+const flapCount = Math.max(...categories.map(([, name]) => name.length));
 
 let readings;
 let annual;
@@ -42,7 +42,7 @@ const staleAfter = 3 * 60 * 60 * 1000;
 
 function setSound(aqi) {
   if (!graph) return;
-  const amount = original.checked || aqi === null ? 0 : Math.max(0, Math.min(1, (aqi - 50) / 400));
+  const amount = aqi === null ? 0 : Math.max(0, Math.min(1, (aqi - 50) / 400));
   const { context, lowpass, highpass, dry, wet, breakup } = graph;
   const now = context.currentTime;
   lowpass.frequency.setTargetAtTime(7600 * (820 / 7600) ** amount, now, .12);
@@ -87,8 +87,7 @@ function showFlaps(category) {
   if (word === previous) return;
   board.hidden = !word;
   board.dataset.word = word;
-  board.style.setProperty('--letters', word.length);
-  const tiles = Array.from(word, (letter, index) => {
+  const tiles = Array.from(word ? word.padEnd(flapCount) : '', (letter, index) => {
     const tile = document.createElement('span');
     tile.className = 'flap';
     tile.textContent = letter;
@@ -125,21 +124,23 @@ function update() {
   const condition = byId('condition');
   const status = byId('aqi-status');
   for (const region of [condition, status]) region.setAttribute('aria-live', replay ? 'off' : 'polite');
-  let verb = '';
-  let reading = yearly ? 'Replay data is unavailable.' : 'has no current reading.';
+  let verb = 'has';
+  let reading = yearly ? 'no replay data.' : 'no current reading.';
   let detail = yearly && time ? dayLabel.format(time) : '';
   if (category) {
     cover.dataset.category = category;
-    verb = 'is ';
+    verb = 'is';
     reading = category + '.';
     if (!yearly && !fresh) {
-      verb = 'was ';
+      verb = 'was';
       detail = 'Live update delayed. Last reading ' + fullTime.format(time) + ' in Delhi.';
     }
   } else {
     delete cover.dataset.category;
-    if (pending) reading = 'Waiting for a reading…';
-    else if (yearly && time) reading = 'has no bulletin.';
+    if (pending) {
+      verb = 'is';
+      reading = 'awaiting a reading.';
+    } else if (yearly && time) reading = 'no bulletin.';
   }
   showFlaps(category);
   for (const [element, text] of [[byId('verb'), verb], [byId('reading'), reading], [status, detail]]) {
@@ -151,7 +152,7 @@ function update() {
   point.toggleAttribute('hidden', historical?.aqi == null);
   if (points?.length) {
     const x = xAt(index, points.length);
-    cursor.setAttribute('d', `M${x},12V232`);
+    cursor.setAttribute('d', `M${x},16V308`);
     if (historical?.aqi != null) {
       point.setAttribute('cx', x);
       point.setAttribute('cy', yAt(historical.aqi));
@@ -330,7 +331,6 @@ async function startRadio() {
 }
 
 listen.addEventListener('click', () => active ? stopRadio() : startRadio());
-original.addEventListener('change', update);
 for (const input of document.querySelectorAll('[name="mode"]')) {
   input.addEventListener('change', () => {
     mode = input.value;

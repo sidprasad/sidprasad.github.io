@@ -5,42 +5,41 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#e3e9ed">
   <meta name="description" content="Listen to Delhi’s air quality change the sound of Akashvani’s live radio broadcast.">
-  <title>Delhi A.I.R.</title>
+  <title>Delhi’s A.I.R.</title>
   <link rel="canonical" href="https://www.siddharthaprasad.com/sonifications/air/">
-  <link rel="stylesheet" href="./style.css?v=5">
-  <script type="module" src="./player.js?v=5"></script>
+  <link rel="stylesheet" href="./style.css?v=6">
+  <script type="module" src="./player.js?v=6"></script>
 </head>
 <body>
   <main class="record-player">
     <div class="jacket">
       <section id="cover" class="cover" aria-labelledby="title">
-        <header class="cover-type">
-          <h1 id="title" tabindex="-1">Delhi A.I.R.</h1>
-          <p id="condition" class="condition" role="status" aria-atomic="true"><span id="verb"></span><span id="reading">Waiting for a reading…</span><span class="flap-board" id="flaps" aria-hidden="true" hidden></span></p>
+        <header class="cover-type" id="condition" aria-live="polite" aria-atomic="true">
+          <h1 id="title" tabindex="-1"><span>Delhi’s</span> <span>A.I.R.</span> <span id="verb">is</span></h1>
+          <p class="condition"><span id="reading">awaiting a reading.</span><span class="flap-board" id="flaps" aria-hidden="true" hidden></span></p>
         </header>
         <figure class="history">
-          <figcaption><span aria-hidden="true">AQI</span><span id="history-label" class="sr-only">Air quality at Sirifort over the past day</span></figcaption>
-          <svg id="chart" viewBox="0 -5 520 274" role="img" aria-labelledby="history-label" aria-describedby="chart-description">
+          <figcaption id="history-label" class="sr-only">Air quality at Sirifort over the past day</figcaption>
+          <svg id="chart" viewBox="0 0 552 355" role="img" aria-labelledby="history-label" aria-describedby="chart-description">
             <desc id="chart-description">Waiting for readings.</desc>
-            <path class="guides" d="M52 12H504 M52 56H504 M52 100H504 M52 144H504 M52 188H504"/>
-            <path class="axis" d="M52 12V232H504"/>
+            <text class="axis-title" transform="translate(18 162) rotate(-90)" text-anchor="middle">AQI</text>
+            <path class="guides" d="M80 16H532 M80 74.4H532 M80 132.8H532 M80 191.2H532 M80 249.6H532"/>
+            <path class="axis" d="M80 16V308H532"/>
             <g class="numbers">
-              <text x="44" y="17">500</text><text x="44" y="61">400</text><text x="44" y="105">300</text>
-              <text x="44" y="149">200</text><text x="44" y="193">100</text><text x="44" y="237">0</text>
+              <text x="69" y="16">500</text><text x="69" y="74.4">400</text><text x="69" y="132.8">300</text>
+              <text x="69" y="191.2">200</text><text x="69" y="249.6">100</text><text x="69" y="308">0</text>
             </g>
             <path id="trace"/>
             <path id="cursor" hidden/>
             <circle id="point" r="4" hidden/>
-            <g class="times"><text id="chart-start" x="52" y="258"></text><text id="chart-middle" x="278" y="258"></text><text id="chart-end" x="504" y="258"></text></g>
+            <g class="times"><text id="chart-start" x="80" y="342"></text><text id="chart-middle" x="306" y="342"></text><text id="chart-end" x="532" y="342"></text></g>
           </svg>
         </figure>
-        <svg class="airwaves" viewBox="0 210 600 84" aria-hidden="true" focusable="false"><use href="./sleeve.svg?v=4#transmission" width="600" height="340"/></svg>
       </section>
       <section id="notes" class="notes" aria-labelledby="notes-title" hidden>
         <h2 id="notes-title" tabindex="-1">Liner notes</h2>
-        <p>Delhi’s air quality interferes with Akashvani’s live broadcast. As the air worsens, the rings on the sleeve slip out of alignment, the voice loses detail and fragments of the broadcast repeat.</p>
+        <p>Delhi’s air quality interferes with the live broadcast of <a href="https://akashvani.gov.in/radio/live.php">Akashvani Live News 24×7</a>. As the air worsens, the voice loses detail and fragments of the broadcast repeat.</p>
         <p><strong>Live</strong> follows the <a href="https://aqi.delhi.gov.in/live">Sirifort monitoring station</a>. The <strong>12-month replay</strong> plays one day of Delhi’s <a href="https://airquality.aqmsat.com/city-report?city=Delhi">citywide AQI bulletins</a> every five seconds, starting with the oldest. A day without a reading leaves the voice clear and a gap in the chart.</p>
-        <p><strong>Hear original</strong> lets you hear the same <a href="https://akashvani.gov.in/radio/live.php">Akashvani Live News 24×7</a> broadcast without the interference.</p>
       </section>
     </div>
     <div class="transport" role="group" aria-label="Record controls">
@@ -50,13 +49,12 @@
         <label><input type="radio" name="mode" value="live" checked><span>Live</span></label>
         <label><input type="radio" name="mode" value="replay"><span>12-month replay</span></label>
       </fieldset>
-      <label class="compare"><input type="checkbox" id="original"> Hear original</label>
-      <button type="button" class="flip" id="flip" aria-controls="notes" aria-expanded="false">Flip sleeve</button>
     </div>
     <div class="feed-info">
       <a href="https://www.siddharthaprasad.com/sonifications/">All records</a>
-      <span id="aqi-status" role="status"></span>
+      <button type="button" class="flip" id="flip" aria-controls="notes" aria-expanded="false">Flip sleeve</button>
     </div>
+    <p id="aqi-status" class="message" role="status"></p>
     <p id="audio-status" class="message" role="status"></p>
     <noscript><p>Enable JavaScript to see the air quality and listen.</p></noscript>
     <audio id="radio" crossorigin="anonymous" preload="none" playsinline></audio>
