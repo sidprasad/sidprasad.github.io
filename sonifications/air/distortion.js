@@ -1,50 +1,63 @@
-// Repeats an excerpt of the actual broadcast. The ramp at each edge softens clicks.
-class SignalBreakup extends AudioWorkletProcessor {
-  constructor() {
-    super();
-    this.severity = 0;
-    this.sample = 0;
-    this.nextRepeat = 0;
-    this.repeatStart = 0;
-    this.repeatLength = 0;
-    this.repeatOffset = 0;
-    this.ringSize = Math.ceil(sampleRate / 2);
-    this.buffers = [];
-    this.port.onmessage = ({ data }) => { this.severity = data; };
+class RadioInterference extends AudioWorkletProcessor {
+  static get parameterDescriptors() {
+    return [{ name: 'staticRatio', defaultValue: 0, minValue: 0, maxValue: 5, automationRate: 'k-rate' }];
   }
 
-  process(inputs, outputs) {
-    const input = inputs[0];
-    const output = outputs[0];
-    if (!input?.length) return true;
-    while (this.buffers.length < output.length) {
-      this.buffers.push(new Float32Array(this.ringSize));
-    }
-    const rate = sampleRate;
-    const fade = Math.ceil(rate * .006);
-    const strength = Math.max(0, (this.severity - .5) * 2);
-    for (let i = 0; i < output[0].length; i++, this.sample++) {
-      if (this.sample >= this.nextRepeat) {
-        this.nextRepeat = this.sample + Math.round(rate * (1.3 + (1 - strength) * 2.6));
-        this.repeatLength = strength > 0 && this.sample > this.ringSize
-          ? Math.round(rate * (.055 + strength * .22)) : 0;
-        this.repeatStart = this.sample;
-        this.repeatOffset = this.sample - Math.ceil(rate * .14);
-      }
-      const elapsed = this.sample - this.repeatStart;
-      const mix = elapsed < this.repeatLength
-        ? Math.min(1, elapsed / fade, (this.repeatLength - elapsed) / fade) * Math.min(1, strength * 2.3)
-        : 0;
-      const write = this.sample % this.ringSize;
+  constructor() {
+    super();
+    this.voicePower = 0;
+    this.hiss = 0;
+    this.crackle = 0;
+    this.hissAlpha = -Math.expm1(-2 * Math.PI * 4200 / sampleRate);
+    // Unit RMS after filtering uniform white noise, at the device's sample rate.
+    this.hissScale = Math.sqrt(3 * (2 - this.hissAlpha) / this.hissAlpha);
+    this.crackleThreshold = 1 - 4 / sampleRate;
+    this.crackleDecay = Math.exp(-1 / (.003 * sampleRate));
+  }
+
+  process([input], [output], { staticRatio }) {
+    const ratio = staticRatio[0];
+    if (!input.length || ratio < .00001) {
       for (let c = 0; c < output.length; c++) {
-        const original = (input[c] ?? input[0])[i];
-        const buffer = this.buffers[c];
-        buffer[write] = original;
-        const replay = mix > 0 ? buffer[(this.repeatOffset + elapsed % Math.round(rate * .058)) % this.ringSize] : 0;
-        output[c][i] = original * (1 - mix) + replay * mix;
+        if (input.length) output[c].set(input[c] ?? input[0]);
+        else output[c].fill(0);
+      }
+      this.voicePower = this.hiss = this.crackle = 0;
+      return true;
+    }
+
+    const frames = output[0].length;
+    const drive = 4 * ratio;
+    const makeup = 1 + .12 * drive;
+    let power = 0;
+    for (let c = 0; c < output.length; c++) {
+      const channel = input[c] ?? input[0];
+      for (let i = 0; i < frames; i++) {
+        const sample = channel[i];
+        const voice = sample * makeup / (1 + drive * Math.abs(sample));
+        output[c][i] = voice;
+        power += voice * voice;
+      }
+    }
+
+    // Track the station over whole words so the hiss carries across short pauses.
+    const blockPower = power / (frames * output.length);
+    this.voicePower += (blockPower - this.voicePower) * -Math.expm1(-frames / (.7 * sampleRate));
+    const voiceGain = 1 / Math.hypot(1, ratio);
+    const hissGain = Math.sqrt(this.voicePower) * ratio * voiceGain * this.hissScale;
+    const crackleDepth = ratio / (1 + ratio);
+    for (let i = 0; i < frames; i++) {
+      const white = 2 * Math.random() - 1;
+      this.hiss += this.hissAlpha * (white - this.hiss);
+      this.crackle = Math.abs(white) > this.crackleThreshold ? 1 : this.crackle * this.crackleDecay;
+      const staticSample = this.hiss * hissGain * (1 + crackleDepth * this.crackle);
+      for (const channel of output) {
+        const mixed = channel[i] * voiceGain + staticSample;
+        channel[i] = Math.max(-1, Math.min(1, mixed));
       }
     }
     return true;
   }
 }
-registerProcessor('signal-breakup', SignalBreakup);
+
+registerProcessor('signal-breakup', RadioInterference);

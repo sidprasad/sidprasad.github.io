@@ -42,15 +42,24 @@ const staleAfter = 3 * 60 * 60 * 1000;
 
 function setSound(aqi) {
   if (!graph) return;
-  const amount = aqi === null ? 0 : Math.max(0, Math.min(1, (aqi - 50) / 400));
-  const { context, lowpass, highpass, dry, wet, breakup } = graph;
+  const excess = Math.max(0, Math.min(450, (aqi ?? 50) - 50));
+  const severity = excess / 450;
+  const { context, lowpass, highpass, dry, wet, staticRatio } = graph;
   const now = context.currentTime;
-  lowpass.frequency.setTargetAtTime(7600 * (820 / 7600) ** amount, now, .12);
-  highpass.frequency.setTargetAtTime(65 + 300 * amount ** 1.6, now, .12);
-  const blend = Math.min(1, amount * 1.65);
+  const upper = 12500 * (850 / 12500) ** severity;
+  lowpass.frequency.setTargetAtTime(Math.min(upper, context.sampleRate / 2), now, .12);
+  highpass.frequency.setTargetAtTime(55 * (450 / 55) ** severity, now, .12);
+  const blend = Math.min(1, excess / 150);
   dry.gain.setTargetAtTime(1 - blend, now, .10);
   wet.gain.setTargetAtTime(blend, now, .10);
-  breakup.port.postMessage(amount);
+  // Shift the exponential to zero at 50 and calibrate equal hiss and voice at 400.
+  const ratio = (2 ** (excess / 50) - 1) / (2 ** 7 - 1);
+  if (aqi === null) {
+    staticRatio.cancelScheduledValues(now);
+    staticRatio.setValueAtTime(0, now);
+  } else {
+    staticRatio.setTargetAtTime(ratio, now, .12);
+  }
 }
 
 function timeline() {
@@ -158,7 +167,7 @@ function update() {
       point.setAttribute('cy', yAt(historical.aqi));
     }
   }
-  setSound(category && (yearly ? replay : fresh) ? value : null);
+  setSound(active && category && (yearly ? replay : fresh) ? value : null);
 }
 
 async function loadAnnual() {
@@ -234,16 +243,17 @@ async function createAudioGraph() {
   if (!Context) throw new Error('Web Audio unavailable');
   const context = new Context();
   try {
-    await Promise.all([context.resume(), context.audioWorklet.addModule('./distortion.js')]);
+    await Promise.all([context.resume(), context.audioWorklet.addModule('./distortion.js?v=2')]);
     const lowpass = new BiquadFilterNode(context, { type: 'lowpass', Q: .6 });
     const highpass = new BiquadFilterNode(context, { type: 'highpass', Q: .6 });
     const dry = new GainNode(context, { gain: 1 });
     const wet = new GainNode(context, { gain: 0 });
-    const breakup = new AudioWorkletNode(context, 'signal-breakup');
+    const receiver = new AudioWorkletNode(context, 'signal-breakup');
     const source = context.createMediaElementSource(radio);
-    source.connect(dry).connect(context.destination);
-    source.connect(lowpass).connect(highpass).connect(breakup).connect(wet).connect(context.destination);
-    return { context, lowpass, highpass, dry, wet, breakup };
+    source.connect(dry).connect(receiver);
+    source.connect(lowpass).connect(highpass).connect(wet).connect(receiver);
+    receiver.connect(context.destination);
+    return { context, lowpass, highpass, dry, wet, staticRatio: receiver.parameters.get('staticRatio') };
   } catch (error) {
     await context.close();
     throw error;
@@ -279,7 +289,7 @@ function stopRadio(message = '') {
   listen.setAttribute('aria-pressed', 'false');
   byId('audio-status').textContent = message;
   stopReplay();
-  if (mode === 'replay') update();
+  update();
 }
 
 async function startRadio() {
