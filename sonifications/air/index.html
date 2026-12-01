@@ -7,8 +7,8 @@
   <meta name="description" content="Delhi’s air quality interferes with a live Akashvani bulletin.">
   <title>A.I.R. — Siddhartha Prasad</title>
   <link rel="canonical" href="https://www.siddharthaprasad.com/sonifications/air/">
-  <link rel="stylesheet" href="./style.css">
-  <script type="module" src="./player.js"></script>
+  <link rel="stylesheet" href="./style.css?v=2">
+  <script type="module" src="./player.js?v=2"></script>
 </head>
 <body>
   <main class="record-player">
@@ -19,7 +19,7 @@
           <p>Akashvani<br>Live News 24×7</p>
         </header>
         <div class="cover-details">
-          <span>Delhi · Sirifort</span>
+          <span id="cover-source">Delhi · Sirifort</span>
           <span id="reading">Loading AQI…</span>
         </div>
         <svg id="chart" viewBox="0 0 520 302" role="img" aria-labelledby="chart-title chart-description">
@@ -36,15 +36,15 @@
           <path id="cursor" hidden/>
           <circle id="point" r="5" hidden/>
           <g class="times"><text id="chart-start" x="38" y="258"></text><text id="chart-middle" x="281" y="258"></text><text id="chart-end" x="504" y="258"></text></g>
-          <text class="chart-caption" x="38" y="288">INDIA AQI · 24 HOURLY READINGS · IST</text>
+          <text id="chart-caption" class="chart-caption" x="38" y="288">INDIA AQI · 24 HOURLY READINGS · IST</text>
         </svg>
       </section>
       <section id="notes" class="notes" aria-labelledby="notes-title" hidden>
         <h2 id="notes-title" tabindex="-1">Liner notes</h2>
         <p>Delhi’s air quality interferes with whatever Akashvani is broadcasting right now. As the AQI rises, the voice loses detail and short fragments of the signal repeat.</p>
-        <p><strong>Live</strong> holds the latest reading until it changes. <strong>24-hour replay</strong> applies the last 24 hourly readings to the current broadcast, one reading per second. Blank hours pass through the original signal and leave a gap in the chart.</p>
+        <p><strong>Live</strong> holds the latest Sirifort reading until it changes. <strong>12-month replay</strong> applies Delhi’s daily citywide AQI to the current broadcast, oldest to newest, in 90 seconds. Days without a bulletin pass through the original signal and leave a gap in the chart.</p>
         <p><strong>Hear original</strong> lets you compare the two signals during the same sentence.</p>
-        <p><a href="https://aqi.delhi.gov.in/live">Sirifort readings</a> from Delhi’s government AQI dashboard. <a href="https://akashvani.gov.in/radio/live.php">Live News 24×7</a> from Akashvani, Prasar Bharati.</p>
+        <p><a href="https://aqi.delhi.gov.in/live">Sirifort readings</a> from Delhi’s government AQI dashboard. <a href="https://airquality.aqmsat.com/city-report?city=Delhi">Daily CPCB bulletins</a> via the India Air Quality Portal. <a href="https://akashvani.gov.in/radio/live.php">Live News 24×7</a> from Akashvani, Prasar Bharati.</p>
       </section>
     </div>
     <div class="transport" role="group" aria-label="Record controls">
@@ -52,7 +52,7 @@
       <fieldset class="modes">
         <legend class="sr-only">AQI playback mode</legend>
         <label><input type="radio" name="mode" value="live" checked><span>Live</span></label>
-        <label><input type="radio" name="mode" value="replay"><span>24-hour replay</span></label>
+        <label><input type="radio" name="mode" value="replay"><span>12-month replay</span></label>
       </fieldset>
       <label class="compare"><input type="checkbox" id="original"> Hear original</label>
       <button type="button" class="flip" id="flip" aria-controls="notes" aria-expanded="false">Flip sleeve</button>
