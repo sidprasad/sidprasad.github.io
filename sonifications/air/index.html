@@ -3,45 +3,44 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#b8b2a5">
-  <meta name="description" content="Delhi’s air quality interferes with a live Akashvani bulletin.">
-  <title>A.I.R. — Siddhartha Prasad</title>
+  <meta name="theme-color" content="#e3e9ed">
+  <meta name="description" content="Listen to Delhi’s air quality change the sound of Akashvani’s live radio broadcast.">
+  <title>Delhi A.I.R.</title>
   <link rel="canonical" href="https://www.siddharthaprasad.com/sonifications/air/">
-  <link rel="stylesheet" href="./style.css?v=3">
-  <script type="module" src="./player.js?v=3"></script>
+  <link rel="stylesheet" href="./style.css?v=4">
+  <script type="module" src="./player.js?v=4"></script>
 </head>
 <body>
   <main class="record-player">
     <div class="jacket">
       <section id="cover" class="cover" aria-labelledby="title">
-        <header>
-          <h1 id="title" tabindex="-1">A.I.R.</h1>
-          <p>Akashvani<br>Live News 24×7</p>
+        <header class="cover-type">
+          <h1 id="title" tabindex="-1">Delhi A.I.R.</h1>
+          <p id="condition" class="condition" role="status" aria-atomic="true"><span id="verb"></span><span id="reading">Waiting for a reading…</span></p>
         </header>
-        <div class="cover-details" id="reading">Loading AQI…</div>
-        <svg id="chart" viewBox="0 0 520 302" role="img" aria-labelledby="chart-title chart-description">
-          <title id="chart-title">Delhi air quality over the last 24 hours</title>
-          <desc id="chart-description">Loading readings from the Sirifort monitoring station.</desc>
-          <defs><pattern id="grid" width="20.26" height="22" patternUnits="userSpaceOnUse"><path d="M 20.26 0 H 0 V 22" fill="none" stroke="currentColor" opacity=".16"/></pattern></defs>
-          <rect x="38" y="12" width="466" height="220" fill="url(#grid)"/>
-          <path class="axis" d="M38 12V232H504"/>
-          <g class="numbers">
-            <text x="30" y="17">500</text><text x="30" y="61">400</text><text x="30" y="105">300</text>
-            <text x="30" y="149">200</text><text x="30" y="193">100</text><text x="30" y="237">0</text>
-          </g>
-          <path id="trace"/>
-          <path id="cursor" hidden/>
-          <circle id="point" r="5" hidden/>
-          <g class="times"><text id="chart-start" x="38" y="258"></text><text id="chart-middle" x="281" y="258"></text><text id="chart-end" x="504" y="258"></text></g>
-          <text id="chart-caption" class="chart-caption" x="38" y="288">INDIA AQI · 24 HOURLY READINGS · IST</text>
-        </svg>
+        <svg class="airwaves" viewBox="0 0 600 340" aria-hidden="true" focusable="false"><use href="./sleeve.svg?v=4#transmission" width="600" height="340"/></svg>
       </section>
       <section id="notes" class="notes" aria-labelledby="notes-title" hidden>
         <h2 id="notes-title" tabindex="-1">Liner notes</h2>
-        <p>Delhi’s air quality interferes with whatever Akashvani is broadcasting right now. As the AQI rises, the voice loses detail and short fragments of the signal repeat.</p>
-        <p><strong>Live</strong> holds the latest Sirifort reading until it changes. <strong>12-month replay</strong> applies Delhi’s daily citywide AQI to the current broadcast, oldest to newest, at five seconds per day. Days without a bulletin pass through the original signal and leave a gap in the chart.</p>
-        <p><strong>Hear original</strong> lets you compare the two signals during the same sentence.</p>
-        <p><a href="https://aqi.delhi.gov.in/live">Sirifort readings</a> from Delhi’s government AQI dashboard. <a href="https://airquality.aqmsat.com/city-report?city=Delhi">Daily CPCB bulletins</a> via the India Air Quality Portal. <a href="https://akashvani.gov.in/radio/live.php">Live News 24×7</a> from Akashvani, Prasar Bharati.</p>
+        <p>Delhi’s air quality interferes with Akashvani’s live broadcast. As the air worsens, the rings on the sleeve slip out of alignment, the voice loses detail and fragments of the broadcast repeat.</p>
+        <figure>
+          <figcaption id="history-label">Air quality at Sirifort over the past day</figcaption>
+          <svg id="chart" viewBox="0 0 520 266" role="img" aria-labelledby="history-label" aria-describedby="chart-description">
+            <desc id="chart-description">Waiting for readings.</desc>
+            <path class="guides" d="M38 12H504 M38 56H504 M38 100H504 M38 144H504 M38 188H504"/>
+            <path class="axis" d="M38 12V232H504"/>
+            <g class="numbers">
+              <text x="30" y="17">500</text><text x="30" y="61">400</text><text x="30" y="105">300</text>
+              <text x="30" y="149">200</text><text x="30" y="193">100</text><text x="30" y="237">0</text>
+            </g>
+            <path id="trace"/>
+            <path id="cursor" hidden/>
+            <circle id="point" r="4" hidden/>
+            <g class="times"><text id="chart-start" x="38" y="258"></text><text id="chart-middle" x="281" y="258"></text><text id="chart-end" x="504" y="258"></text></g>
+          </svg>
+        </figure>
+        <p><strong>Live</strong> follows the <a href="https://aqi.delhi.gov.in/live">Sirifort monitoring station</a>. The <strong>12-month replay</strong> plays one day of Delhi’s <a href="https://airquality.aqmsat.com/city-report?city=Delhi">citywide AQI bulletins</a> every five seconds, starting with the oldest. A day without a reading leaves the voice clear and a gap in the chart.</p>
+        <p><strong>Hear original</strong> lets you hear the same <a href="https://akashvani.gov.in/radio/live.php">Akashvani Live News 24×7</a> broadcast without the interference.</p>
       </section>
     </div>
     <div class="transport" role="group" aria-label="Record controls">
@@ -55,11 +54,11 @@
       <button type="button" class="flip" id="flip" aria-controls="notes" aria-expanded="false">Flip sleeve</button>
     </div>
     <div class="feed-info">
-      <span id="aqi-status" role="status">Loading live AQI…</span>
       <a href="https://www.siddharthaprasad.com/sonifications/">All records</a>
+      <span id="aqi-status" role="status"></span>
     </div>
     <p id="audio-status" class="message" role="status"></p>
-    <noscript><p>Enable JavaScript to load the chart and listen.</p></noscript>
+    <noscript><p>Enable JavaScript to see the air quality and listen.</p></noscript>
     <audio id="radio" crossorigin="anonymous" preload="none" playsinline></audio>
   </main>
 </body>

@@ -18,6 +18,11 @@ const fullTime = new Intl.DateTimeFormat('en-GB', {
 const monthLabel = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', month: 'short', year: '2-digit' });
 const dayLabel = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short', year: 'numeric' });
 const replayDayMs = 5000;
+// CPCB National Air Quality Index, inclusive upper limits.
+const categories = [
+  [50, 'good'], [100, 'satisfactory'], [200, 'moderate'],
+  [300, 'poor'], [400, 'very poor'], [500, 'severe'],
+];
 
 let readings;
 let annual;
@@ -56,8 +61,7 @@ function drawChart() {
   const points = timeline() ?? [];
   const yearly = mode === 'replay';
   const label = yearly ? monthLabel : shortTime;
-  byId('chart-title').textContent = yearly ? 'Delhi citywide AQI over 12 months' : 'Delhi air quality over the last 24 hours';
-  byId('chart-caption').textContent = yearly ? 'INDIA AQI · DAILY CPCB BULLETINS' : 'INDIA AQI · 24 HOURLY READINGS · IST';
+  byId('history-label').textContent = yearly ? 'Daily air quality across Delhi over the past year' : 'Air quality at Sirifort over the past day';
   const path = points.map(({ aqi }, index) => {
     if (aqi === null) return '';
     const x = xAt(index, points.length).toFixed(2);
@@ -78,24 +82,39 @@ function drawChart() {
 
 function update() {
   const points = timeline();
-  const index = replay?.index ?? ((points?.length ?? 1) - 1);
+  const yearly = mode === 'replay';
+  const index = yearly ? (replay?.index ?? 0) : (points?.length ?? 1) - 1;
   const historical = points?.[index];
   const latest = readings?.latest;
-  const yearly = mode === 'replay';
   const fresh = latest && !loadFailed && Date.now() - latest.time <= staleAfter;
   const selected = yearly ? historical : latest;
   const value = selected?.aqi ?? null;
   const time = selected?.time;
   const pending = yearly ? !annual && !annualFailed : !readings && !loadFailed;
-  byId('reading').textContent = value === null ? (pending ? 'Loading AQI…' : 'AQI unavailable') : `${value} AQI`;
+  const category = Number.isFinite(value) && value >= 0
+    ? categories.find(([upper]) => value <= upper)?.[1] : undefined;
+  const cover = byId('cover');
+  const condition = byId('condition');
   const status = byId('aqi-status');
-  status.setAttribute('aria-live', replay ? 'off' : 'polite');
-  if (time) {
-    status.textContent = yearly ? `${dayLabel.format(time)}${value === null ? ' · no bulletin' : ''}`
-      : `${fullTime.format(time)} IST${fresh ? '' : ' · live data delayed'}`;
+  for (const region of [condition, status]) region.setAttribute('aria-live', replay ? 'off' : 'polite');
+  let verb = '';
+  let reading = yearly ? 'Replay data is unavailable.' : 'has no current reading.';
+  let detail = yearly && time ? dayLabel.format(time) : '';
+  if (category) {
+    cover.dataset.category = category;
+    verb = 'is ';
+    reading = category + '.';
+    if (!yearly && !fresh) {
+      verb = 'was ';
+      detail = 'Live update delayed. Last reading ' + fullTime.format(time) + ' in Delhi.';
+    }
   } else {
-    status.textContent = pending ? (yearly ? 'Loading replay AQI…' : 'Loading live AQI…')
-      : yearly ? 'Replay AQI unavailable' : 'Live AQI unavailable';
+    delete cover.dataset.category;
+    if (pending) reading = 'Waiting for a reading…';
+    else if (yearly && time) reading = 'has no bulletin.';
+  }
+  for (const [element, text] of [[byId('verb'), verb], [byId('reading'), reading], [status, detail]]) {
+    if (element.textContent !== text) element.textContent = text;
   }
   const cursor = byId('cursor');
   const point = byId('point');
@@ -109,7 +128,7 @@ function update() {
       point.setAttribute('cy', yAt(historical.aqi));
     }
   }
-  setSound(yearly ? (replay ? value : null) : (fresh ? value : null));
+  setSound(category && (yearly ? replay : fresh) ? value : null);
 }
 
 async function loadAnnual() {
@@ -142,11 +161,13 @@ async function refresh() {
     if (!response.ok) throw new Error('AQI request failed');
     readings = await response.json();
     loadFailed = false;
-    if (mode === 'live') drawChart();
   } catch {
     loadFailed = true;
   }
-  if (mode === 'live') update();
+  if (mode === 'live') {
+    drawChart();
+    update();
+  }
   setTimeout(refresh, 120000);
 }
 
@@ -160,7 +181,7 @@ async function startReplay() {
   const days = annual ?? await loadAnnual();
   if (attempt !== session || mode !== 'replay' || !active) return;
   if (!days) {
-    stopRadio('Daily Delhi AQI is unavailable. Try again.');
+    stopRadio('Daily Delhi readings are unavailable. Press Listen to try again.');
     return;
   }
   stopReplay();
@@ -169,7 +190,7 @@ async function startReplay() {
   replayTick = setInterval(() => {
     const index = Math.floor((performance.now() - replay.started) / replayDayMs);
     if (index >= days.length) {
-      stopRadio('Replay finished.');
+      stopRadio('The replay has finished.');
     } else if (index !== replay.index) {
       replay.index = index;
       update();
@@ -256,13 +277,13 @@ async function startRadio() {
       if (!Hls?.isSupported()) throw new Error('HLS unavailable');
       hls = new Hls({ lowLatencyMode: false, maxLiveSyncPlaybackRate: 1.05 });
       hls.on(Hls.Events.ERROR, (_event, data) => {
-        if (data.fatal && attempt === session) stopRadio('Akashvani is unavailable. Try again.');
+        if (data.fatal && attempt === session) stopRadio('Akashvani is unavailable. Press Listen to reconnect.');
       });
       hls.loadSource(stream);
       hls.attachMedia(radio);
     }
     const deadline = setTimeout(() => {
-      if (attempt === session && listen.textContent === 'Cancel') stopRadio('Akashvani is taking too long to connect. Try again.');
+      if (attempt === session && listen.textContent === 'Cancel') stopRadio('Akashvani is taking too long to connect. Press Listen to retry.');
     }, 24000);
     try { await radio.play(); }
     finally { clearTimeout(deadline); }
@@ -274,7 +295,7 @@ async function startRadio() {
   } catch (error) {
     if (attempt === session) {
       console.warn(error);
-      stopRadio('Could not play Akashvani in this browser. Try again.');
+      stopRadio('Akashvani could not start in this browser. Press Listen to try again.');
     }
   }
 }
@@ -300,6 +321,6 @@ byId('flip').addEventListener('click', () => {
   byId(showNotes ? 'notes-title' : 'title').focus();
 });
 radio.addEventListener('error', () => {
-  if (active) stopRadio('Akashvani stopped. Try again.');
+  if (active) stopRadio('The Akashvani stream stopped. Press Listen to reconnect.');
 });
 refresh();

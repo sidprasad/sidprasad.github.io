@@ -1,14 +1,27 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
-  <title>A.I.R. sleeve. Hourly Sirifort AQI, 30 November 2026 to 1 December 2026.</title>
-  <defs><pattern id="grid" width="21.9" height="24" patternUnits="userSpaceOnUse"><path d="M21.9 0H0V24" fill="none" stroke="#f4e6ce" opacity=".18"/></pattern></defs>
-  <path fill="#56291f" d="M0 0h600v600H0z"/>
-  <text x="40" y="153" fill="#f4e6ce" font-family="Georgia, serif" font-weight="bold" font-size="139" letter-spacing="-12">A.I.R.</text>
-  <g fill="#f4e6ce" font-family="system-ui, sans-serif" font-size="21">
-    <text x="556" y="70" text-anchor="end">Akashvani</text>
-    <text x="556" y="98" text-anchor="end">Live News 24×7</text>
-    <text x="53" y="537">INDIA AQI · 24 HOURLY READINGS</text>
-  </g>
-  <rect x="53" y="249" width="504" height="240" fill="url(#grid)"/>
-  <path d="M53 249V489H557" stroke="#f4e6ce" fill="none" opacity=".7"/>
-  <polyline points="53.0,308.5 74.9,309.0 96.8,308.5 118.7,308.5 140.6,308.0 162.5,307.1 184.4,307.1 206.3,306.6 228.2,306.1 250.1,305.6 272.0,304.7 293.9,304.2 315.8,302.8 337.7,301.8 359.6,302.3 381.5,301.8 403.4,301.8 425.3,301.3 447.2,301.3 469.1,301.3 491.0,300.8 512.9,300.4 534.8,300.4 556.7,300.4" fill="none" stroke="#ffd488" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <title>Delhi A.I.R.</title>
+  <desc>Concentric radio waves meet their reverse impression across the cover.</desc>
+  <defs>
+    <g id="rings" fill="none" stroke="currentColor" stroke-width="18">
+      <circle cx="122" cy="328" r="38"/><circle cx="122" cy="328" r="85"/>
+      <circle cx="122" cy="328" r="132"/><circle cx="122" cy="328" r="179"/>
+      <circle cx="122" cy="328" r="226"/><circle cx="122" cy="328" r="273"/>
+      <circle cx="122" cy="328" r="320"/><circle cx="122" cy="328" r="367"/>
+      <circle cx="122" cy="328" r="414"/><circle cx="122" cy="328" r="461"/>
+      <circle cx="122" cy="328" r="508"/><circle cx="122" cy="328" r="555"/>
+      <circle cx="122" cy="328" r="602"/>
+    </g>
+    <clipPath id="positive"><rect width="360" height="340"/></clipPath>
+    <clipPath id="negative"><rect x="360" width="240" height="340"/></clipPath>
+    <symbol id="transmission" viewBox="0 0 600 340">
+      <g clip-path="url(#positive)"><use href="#rings"/></g>
+      <g clip-path="url(#negative)">
+        <rect x="360" width="240" height="340" fill="currentColor"/>
+        <g style="color:#f7f8f0;transform:translateY(var(--slip, 0px))"><use href="#rings"/></g>
+      </g>
+    </symbol>
+  </defs>
+  <rect width="600" height="600" fill="#f7f8f0"/>
+  <text x="38" y="107" fill="#162938" font-family="Helvetica Neue, Arial, sans-serif" font-size="79" font-weight="700" letter-spacing="-5">Delhi A.I.R.</text>
+  <use href="#transmission" y="260" width="600" height="340" color="#375e73" style="--slip:-18px"/>
 </svg>
