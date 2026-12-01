@@ -6,7 +6,7 @@ const byId = (id) => document.getElementById(id);
 const radio = byId('radio');
 const listen = byId('listen');
 const original = byId('original');
-const xAt = (index, length) => 38 + index * 466 / Math.max(1, length - 1);
+const xAt = (index, length) => 52 + index * 452 / Math.max(1, length - 1);
 const yAt = (value) => 232 - Math.min(value, 500) * 220 / 500;
 const shortTime = new Intl.DateTimeFormat('en-GB', {
   timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit',
@@ -80,6 +80,34 @@ function drawChart() {
     : yearly && !annualFailed ? 'Loading daily Delhi AQI.' : 'No AQI readings available.';
 }
 
+function showFlaps(category) {
+  const board = byId('flaps');
+  const word = (category ?? '').toUpperCase();
+  const previous = board.dataset.word ?? '';
+  if (word === previous) return;
+  board.hidden = !word;
+  board.dataset.word = word;
+  board.style.setProperty('--letters', word.length);
+  const tiles = Array.from(word, (letter, index) => {
+    const tile = document.createElement('span');
+    tile.className = 'flap';
+    tile.textContent = letter;
+    const old = previous[index] ?? ' ';
+    if (old !== letter) {
+      tile.classList.add('turning');
+      tile.dataset.from = old;
+      tile.dataset.to = letter;
+      tile.style.setProperty('--delay', index * 16 + 'ms');
+      const lower = document.createElement('span');
+      lower.className = 'old-lower';
+      lower.textContent = old;
+      tile.append(lower);
+    }
+    return tile;
+  });
+  board.replaceChildren(...tiles);
+}
+
 function update() {
   const points = timeline();
   const yearly = mode === 'replay';
@@ -113,6 +141,7 @@ function update() {
     if (pending) reading = 'Waiting for a reading…';
     else if (yearly && time) reading = 'has no bulletin.';
   }
+  showFlaps(category);
   for (const [element, text] of [[byId('verb'), verb], [byId('reading'), reading], [status, detail]]) {
     if (element.textContent !== text) element.textContent = text;
   }
