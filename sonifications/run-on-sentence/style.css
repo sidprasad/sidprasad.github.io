@@ -72,10 +72,10 @@ h1:focus, h2:focus { outline: none; }
   gap: .1rem 1rem; padding-top: .5rem; color: #435d57;
 }
 #cover[hidden] + .map-caption { display: none; }
-.run-details { display: flex; align-items: baseline; gap: .6rem; font-size: .875rem; }
+.run-details { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .6rem; font-size: .875rem; }
 #place { color: var(--ink); font-weight: 650; overflow-wrap: anywhere; }
 #place:empty { display: none; }
-#distance { white-space: nowrap; font-variant-numeric: tabular-nums; }
+#distance, #pace { white-space: nowrap; font-variant-numeric: tabular-nums; }
 .map-credit { font-size: .75rem; line-height: 1.4; }
 .map-credit a { text-decoration: none; }
 .map-credit a:hover, .map-credit a:focus-visible { text-decoration: underline; }

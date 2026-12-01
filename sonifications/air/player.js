@@ -29,7 +29,7 @@ let annual;
 let annualFailed = false;
 let annualRequest;
 let loadFailed = false;
-let mode = 'live';
+let mode = document.querySelector('[name="mode"]:checked').value;
 let active = false;
 let hls;
 let library;
@@ -362,4 +362,6 @@ byId('flip').addEventListener('click', () => {
 radio.addEventListener('error', () => {
   if (active) stopRadio('The Akashvani stream stopped. Press Listen to reconnect.');
 });
+drawChart();
+if (mode === 'replay') loadAnnual();
 refresh();

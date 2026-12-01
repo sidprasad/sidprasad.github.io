@@ -8,7 +8,7 @@
   <title>Delhi’s A.I.R.</title>
   <link rel="canonical" href="https://www.siddharthaprasad.com/sonifications/air/">
   <link rel="stylesheet" href="./style.css?v=6">
-  <script type="module" src="./player.js?v=7"></script>
+  <script type="module" src="./player.js?v=8"></script>
 </head>
 <body>
   <main class="record-player">
@@ -19,7 +19,7 @@
           <p class="condition"><span id="reading">awaiting a reading.</span><span class="flap-board" id="flaps" aria-hidden="true" hidden></span></p>
         </header>
         <figure class="history">
-          <figcaption id="history-label" class="sr-only">Air quality at Sirifort over the past day</figcaption>
+          <figcaption id="history-label" class="sr-only">Daily air quality across Delhi over the past year</figcaption>
           <svg id="chart" viewBox="0 0 552 355" role="img" aria-labelledby="history-label" aria-describedby="chart-description">
             <desc id="chart-description">Waiting for readings.</desc>
             <text class="axis-title" transform="translate(18 162) rotate(-90)" text-anchor="middle">AQI</text>
@@ -46,8 +46,8 @@
       <button type="button" class="listen" id="listen" aria-pressed="false">Listen</button>
       <fieldset class="modes">
         <legend class="sr-only">AQI playback mode</legend>
-        <label><input type="radio" name="mode" value="live" checked><span>Live</span></label>
-        <label><input type="radio" name="mode" value="replay"><span>12-month replay</span></label>
+        <label><input type="radio" name="mode" value="live"><span>Live</span></label>
+        <label><input type="radio" name="mode" value="replay" checked><span>12-month replay</span></label>
       </fieldset>
     </div>
     <div class="feed-info">

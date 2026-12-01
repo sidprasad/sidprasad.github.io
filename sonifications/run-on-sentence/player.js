@@ -9,6 +9,7 @@ const seek = byId("seek");
 const message = byId("message");
 const elapsedLabel = byId("elapsed");
 const rateLabel = byId("voice-rate");
+const paceLabel = byId("pace");
 const map = new RunMap(byId("route"));
 const speakerNames = { slavoj: "Slavoj Žižek", werner: "Werner Herzog" };
 const dateFormat = new Intl.DateTimeFormat("en", {
@@ -37,6 +38,14 @@ function runTime() {
 function paint(time) {
   map.setTime(time);
   const second = Math.floor(time);
+  const pace = run.secondsPerKm(time);
+  let paceText = "— min/km";
+  if (Number.isFinite(pace)) {
+    paceText = Math.floor(pace / 60) + ":" + String(pace % 60).padStart(2, "0") + " min/km";
+  } else if (pace === Infinity) {
+    paceText = "Stopped";
+  }
+  if (paceLabel.textContent !== paceText) paceLabel.textContent = paceText;
   if (seek.valueAsNumber !== second || !seek.hasAttribute("aria-valuetext")) {
     seek.value = second;
   }

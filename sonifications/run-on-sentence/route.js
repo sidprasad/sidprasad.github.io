@@ -55,12 +55,18 @@ export function prepareRun(run) {
   // establish half speed without letting a single bad fix set the whole scale.
   const stoppedSpeed = Math.min(0.35, usualSpeed / 2);
   const fastSpeed = Math.max(moving[Math.floor(moving.length * 0.95)] || usualSpeed, usualSpeed + 0.2);
+  function secondsPerKm(time) {
+    // Between GPS segments at() holds the last fix; no pace was recorded there.
+    if (at(time).time < time) return null;
+    const speed = speedAt(time);
+    return speed <= stoppedSpeed ? Infinity : Math.round(1000 / speed);
+  }
   function voiceRate(time) {
     const difference = speedAt(time) - usualSpeed;
     const slope = difference <= 0 ? 1 / (usualSpeed - stoppedSpeed) : 0.5 / (fastSpeed - usualSpeed);
     return Math.round(100 * Math.max(0.5, Math.min(2, 1 - difference * slope))) / 100;
   }
-  return { points, legs, length, duration, at, voiceRate };
+  return { points, legs, length, duration, at, voiceRate, secondsPerKm };
 }
 
 const SVG_NS = "http://www.w3.org/2000/svg";
