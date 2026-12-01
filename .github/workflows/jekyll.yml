@@ -43,6 +43,15 @@ jobs:
       - name: Setup Pages
         id: pages
         uses: actions/configure-pages@v5
+      - name: Refresh public running traces and maps
+        run: |
+          python3 -m venv "$RUNNER_TEMP/run-map"
+          python="$RUNNER_TEMP/run-map/bin/python"
+          if "$python" -m pip install --disable-pip-version-check --retries 1 mapbox-vector-tile==2.2.0; then
+            "$python" _scripts/refresh_running_tracks.py
+          else
+            echo "::warning::Using the running traces and maps included in the site."
+          fi
       - name: Build with Jekyll
         # Outputs to the './_site' directory by default
         run: bundle exec jekyll build --baseurl "${{ steps.pages.outputs.base_path }}"
