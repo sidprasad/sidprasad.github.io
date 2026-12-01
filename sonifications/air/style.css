@@ -46,11 +46,10 @@ h1:focus, h2:focus { outline: none; }
 .cover h1 { font: 700 22cqw/.85 Georgia, serif; letter-spacing: -.09em; }
 .cover header p { text-align: right; font-size: clamp(.8rem, 3cqw, 1.2rem); line-height: 1.25; }
 .cover-details {
-  display: flex; justify-content: space-between; gap: .5rem; margin-bottom: 2.6cqw;
+  text-align: right; color: var(--amber); margin-bottom: 2.6cqw;
   padding-bottom: 1.3cqw; border-bottom: 1px solid #f4e6ce6b;
   font-size: clamp(.81rem, 3cqw, 1.09rem); font-variant-numeric: tabular-nums;
 }
-#reading { text-align: right; color: var(--amber); }
 #chart { display: block; width: 100%; }
 #chart text { fill: currentColor; font-size: 17px; }
 #chart .numbers { text-anchor: end; }

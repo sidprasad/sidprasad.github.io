@@ -17,7 +17,7 @@ const fullTime = new Intl.DateTimeFormat('en-GB', {
 
 const monthLabel = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', month: 'short', year: '2-digit' });
 const dayLabel = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short', year: 'numeric' });
-const replayDuration = 90000;
+const replayDayMs = 5000;
 
 let readings;
 let annual;
@@ -57,7 +57,6 @@ function drawChart() {
   const yearly = mode === 'replay';
   const label = yearly ? monthLabel : shortTime;
   byId('chart-title').textContent = yearly ? 'Delhi citywide AQI over 12 months' : 'Delhi air quality over the last 24 hours';
-  byId('cover-source').textContent = yearly ? 'Delhi · Citywide' : 'Delhi · Sirifort';
   byId('chart-caption').textContent = yearly ? 'INDIA AQI · DAILY CPCB BULLETINS' : 'INDIA AQI · 24 HOURLY READINGS · IST';
   const path = points.map(({ aqi }, index) => {
     if (aqi === null) return '';
@@ -95,8 +94,8 @@ function update() {
     status.textContent = yearly ? `${dayLabel.format(time)}${value === null ? ' · no bulletin' : ''}`
       : `${fullTime.format(time)} IST${fresh ? '' : ' · live data delayed'}`;
   } else {
-    status.textContent = pending ? (yearly ? 'Loading daily Delhi AQI…' : 'Connecting to Delhi…')
-      : yearly ? 'Delhi AQI archive unavailable' : 'Live Sirifort AQI unavailable';
+    status.textContent = pending ? (yearly ? 'Loading replay AQI…' : 'Loading live AQI…')
+      : yearly ? 'Replay AQI unavailable' : 'Live AQI unavailable';
   }
   const cursor = byId('cursor');
   const point = byId('point');
@@ -168,7 +167,7 @@ async function startReplay() {
   replay = { days, index: 0, started: performance.now() };
   drawChart();
   replayTick = setInterval(() => {
-    const index = Math.floor((performance.now() - replay.started) * days.length / replayDuration);
+    const index = Math.floor((performance.now() - replay.started) / replayDayMs);
     if (index >= days.length) {
       stopRadio('Replay finished.');
     } else if (index !== replay.index) {
